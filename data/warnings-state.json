@@ -1,6 +1,6 @@
 {
  "severity": "yellow",
- "hash": "85313d6ad754",
+ "hash": "0f3891e1538d",
  "warnings": {
   "channel islands shipping area wind": {
    "key": "channel islands shipping area wind",
@@ -10,19 +10,19 @@
    "area": "Channel Islands Shipping Area",
    "hazard": "wind",
    "sea": true,
-   "issued": "08:43 UTC Monday 30 November",
-   "message": "S to SW wind F6 continuing.",
+   "issued": "14:39 UTC Monday 30 November",
+   "message": "S to SW wind F7 continuing.",
    "missing": 0,
    "lower": 0
   }
  },
  "source": "gov.je data feed",
  "fallback": 0,
- "lastFetch": "2026-11-30T08:45:00.0573919Z",
- "snippet": "Yellow - Channel Islands Shipping Area Wind Warning Issued at 08:43 UTC Monday 30 November S to SW wind F6 continuing.",
- "checkedAt": "2026-11-30T08:45:00.0573919Z",
- "lastAlertAt": "2026-11-30T08:49:50Z",
+ "lastFetch": "2026-11-30T14:40:20.1049617Z",
+ "snippet": "Yellow - Channel Islands Shipping Area Wind Warning Issued at 14:39 UTC Monday 30 November S to SW wind F7 continuing.",
+ "checkedAt": "2026-11-30T14:40:20.1049617Z",
+ "lastAlertAt": "2026-11-30T14:44:54Z",
  "lastAlertKind": "reissued",
- "lastChangeAt": "2026-11-30T08:49:50Z",
- "lastChange": "yellow Channel Islands Shipping Area Wind re-issued 08:43 UTC Monday 30 November (was 02:41 UTC Monday 30 November)"
+ "lastChangeAt": "2026-11-30T14:44:54Z",
+ "lastChange": "yellow Channel Islands Shipping Area Wind re-issued 14:39 UTC Monday 30 November (was 08:43 UTC Monday 30 November)"
 }
