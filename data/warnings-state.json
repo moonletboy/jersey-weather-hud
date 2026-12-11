@@ -1,6 +1,6 @@
 {
  "severity": "yellow",
- "hash": "44a02628cac6",
+ "hash": "",
  "warnings": {
   "channel islands shipping area wind": {
    "key": "channel islands shipping area wind",
@@ -12,15 +12,15 @@
    "sea": true,
    "issued": "21:16 UTC Thursday 10 December",
    "message": "W to NW wind F6 continuing.",
-   "missing": 0,
+   "missing": 1,
    "lower": 0
   }
  },
- "source": "gov.je data feed",
+ "source": "Apps Script page check",
  "fallback": 0,
- "lastFetch": "2026-12-10T21:30:00.0488275Z",
- "snippet": "Yellow - Channel Islands Shipping Area Wind Warning Issued at 21:16 UTC Thursday 10 December W to NW wind F6 continuing.",
- "checkedAt": "2026-12-10T21:30:00.0488275Z",
+ "lastFetch": "2026-12-11T02:47:52.352Z",
+ "snippet": "",
+ "checkedAt": "2026-12-11T02:47:52.352Z",
  "lastAlertAt": "2026-12-10T21:34:54Z",
  "lastAlertKind": "reissued",
  "lastChangeAt": "2026-12-10T21:34:54Z",
