@@ -1,28 +1,14 @@
 {
- "severity": "yellow",
+ "severity": "none",
  "hash": "",
- "warnings": {
-  "channel islands shipping area wind": {
-   "key": "channel islands shipping area wind",
-   "colour": "yellow",
-   "level": 1,
-   "name": "Channel Islands Shipping Area Wind",
-   "area": "Channel Islands Shipping Area",
-   "hazard": "wind",
-   "sea": true,
-   "issued": "21:16 UTC Thursday 10 December",
-   "message": "W to NW wind F6 continuing.",
-   "missing": 1,
-   "lower": 0
-  }
- },
+ "warnings": {},
  "source": "Apps Script page check",
  "fallback": 0,
- "lastFetch": "2026-12-11T02:47:52.352Z",
+ "lastFetch": "2026-12-11T03:49:46.820Z",
  "snippet": "",
- "checkedAt": "2026-12-11T02:47:52.352Z",
+ "checkedAt": "2026-12-11T03:49:46.820Z",
  "lastAlertAt": "2026-12-10T21:34:54Z",
  "lastAlertKind": "reissued",
- "lastChangeAt": "2026-12-10T21:34:54Z",
- "lastChange": "yellow Channel Islands Shipping Area Wind re-issued 21:16 UTC Thursday 10 December (was 14:40 UTC Thursday 10 December)"
+ "lastChangeAt": "2026-12-11T03:49:49Z",
+ "lastChange": "yellow Channel Islands Shipping Area Wind cleared by gov.je"
 }
