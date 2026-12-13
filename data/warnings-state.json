@@ -1,28 +1,14 @@
 {
- "severity": "orange",
+ "severity": "none",
  "hash": "",
- "warnings": {
-  "channel islands shipping area wind": {
-   "key": "channel islands shipping area wind",
-   "colour": "orange",
-   "level": 2,
-   "name": "Channel Islands Shipping Area Wind",
-   "area": "Channel Islands Shipping Area",
-   "hazard": "wind",
-   "sea": true,
-   "issued": "02:44 UTC Sunday 13 December",
-   "message": "Strong wind now ceased. No warning in force.",
-   "missing": 1,
-   "lower": 0
-  }
- },
+ "warnings": {},
  "source": "Apps Script page check",
  "fallback": 0,
- "lastFetch": "2026-12-13T02:52:48.499Z",
+ "lastFetch": "2026-12-13T03:53:04.207Z",
  "snippet": "",
- "checkedAt": "2026-12-13T02:52:48.499Z",
+ "checkedAt": "2026-12-13T03:53:04.207Z",
  "lastAlertAt": "2026-12-13T02:49:48Z",
  "lastAlertKind": "upgraded",
- "lastChangeAt": "2026-12-13T02:49:48Z",
- "lastChange": "yellow -> orange Channel Islands Shipping Area Wind"
+ "lastChangeAt": "2026-12-13T03:54:44Z",
+ "lastChange": "orange Channel Islands Shipping Area Wind cleared by gov.je"
 }
