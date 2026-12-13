@@ -1,6 +1,6 @@
 {
  "severity": "orange",
- "hash": "231e5c185376",
+ "hash": "",
  "warnings": {
   "channel islands shipping area wind": {
    "key": "channel islands shipping area wind",
@@ -12,15 +12,15 @@
    "sea": true,
    "issued": "02:44 UTC Sunday 13 December",
    "message": "Strong wind now ceased. No warning in force.",
-   "missing": 0,
+   "missing": 1,
    "lower": 0
   }
  },
- "source": "gov.je data feed",
+ "source": "Apps Script page check",
  "fallback": 0,
- "lastFetch": "2026-12-13T02:45:00.0454834Z",
- "snippet": "Orange - Channel Islands Shipping Area Wind Warning Issued at 02:44 UTC Sunday 13 December Strong wind now ceased. No warning in force.",
- "checkedAt": "2026-12-13T02:45:00.0454834Z",
+ "lastFetch": "2026-12-13T02:52:48.499Z",
+ "snippet": "",
+ "checkedAt": "2026-12-13T02:52:48.499Z",
  "lastAlertAt": "2026-12-13T02:49:48Z",
  "lastAlertKind": "upgraded",
  "lastChangeAt": "2026-12-13T02:49:48Z",
