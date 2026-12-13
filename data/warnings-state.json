@@ -1,28 +1,28 @@
 {
- "severity": "yellow",
- "hash": "d6717a4c5ade",
+ "severity": "orange",
+ "hash": "231e5c185376",
  "warnings": {
   "channel islands shipping area wind": {
    "key": "channel islands shipping area wind",
-   "colour": "yellow",
-   "level": 1,
+   "colour": "orange",
+   "level": 2,
    "name": "Channel Islands Shipping Area Wind",
    "area": "Channel Islands Shipping Area",
    "hazard": "wind",
    "sea": true,
-   "issued": "20:12 UTC Saturday 12 December",
-   "message": "W to SW wind F6 especially in the north of the area imminent.",
+   "issued": "02:44 UTC Sunday 13 December",
+   "message": "Strong wind now ceased. No warning in force.",
    "missing": 0,
    "lower": 0
   }
  },
  "source": "gov.je data feed",
  "fallback": 0,
- "lastFetch": "2026-12-12T20:14:27.0901816Z",
- "snippet": "Yellow - Channel Islands Shipping Area Wind Warning Issued at 20:12 UTC Saturday 12 December W to SW wind F6 especially in the north of the area imminent.",
- "checkedAt": "2026-12-12T20:14:27.0901816Z",
- "lastAlertAt": "2026-12-12T20:14:54Z",
- "lastAlertKind": "reissued",
- "lastChangeAt": "2026-12-12T20:14:54Z",
- "lastChange": "yellow Channel Islands Shipping Area Wind re-issued 20:12 UTC Saturday 12 December (was 14:44 UTC Saturday 12 December)"
+ "lastFetch": "2026-12-13T02:45:00.0454834Z",
+ "snippet": "Orange - Channel Islands Shipping Area Wind Warning Issued at 02:44 UTC Sunday 13 December Strong wind now ceased. No warning in force.",
+ "checkedAt": "2026-12-13T02:45:00.0454834Z",
+ "lastAlertAt": "2026-12-13T02:49:48Z",
+ "lastAlertKind": "upgraded",
+ "lastChangeAt": "2026-12-13T02:49:48Z",
+ "lastChange": "yellow -> orange Channel Islands Shipping Area Wind"
 }
