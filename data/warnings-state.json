@@ -1,6 +1,6 @@
 {
  "severity": "yellow",
- "hash": "7d257560485e",
+ "hash": "d1a19f42e198",
  "warnings": {
   "channel islands shipping area wind": {
    "key": "channel islands shipping area wind",
@@ -10,19 +10,19 @@
    "area": "Channel Islands Shipping Area",
    "hazard": "wind",
    "sea": true,
-   "issued": "14:45 UTC Wednesday 16 December",
-   "message": "S wind F6 with gusts to 35kt especially in the north of the area continuing.",
+   "issued": "18:13 UTC Wednesday 16 December",
+   "message": "Strong wind temporarily moderated but warning of S wind F7 expected later.",
    "missing": 0,
    "lower": 0
   }
  },
  "source": "gov.je data feed",
  "fallback": 0,
- "lastFetch": "2026-12-16T14:47:20.9513021Z",
- "snippet": "Yellow - Channel Islands Shipping Area Wind Warning Issued at 14:45 UTC Wednesday 16 December S wind F6 with gusts to 35kt especially in the north of the area c",
- "checkedAt": "2026-12-16T14:47:20.9513021Z",
- "lastAlertAt": "2026-12-16T14:49:52Z",
+ "lastFetch": "2026-12-16T18:15:00.0282994Z",
+ "snippet": "Yellow - Channel Islands Shipping Area Wind Warning Issued at 18:13 UTC Wednesday 16 December Strong wind temporarily moderated but warning of S wind F7 expecte",
+ "checkedAt": "2026-12-16T18:15:00.0282994Z",
+ "lastAlertAt": "2026-12-16T18:19:49Z",
  "lastAlertKind": "reissued",
- "lastChangeAt": "2026-12-16T14:49:52Z",
- "lastChange": "yellow Channel Islands Shipping Area Wind re-issued 14:45 UTC Wednesday 16 December (was 08:45 UTC Wednesday 16 December)"
+ "lastChangeAt": "2026-12-16T18:19:49Z",
+ "lastChange": "yellow Channel Islands Shipping Area Wind re-issued 18:13 UTC Wednesday 16 December (was 14:45 UTC Wednesday 16 December)"
 }
