@@ -1,6 +1,6 @@
 {
  "severity": "yellow",
- "hash": "907ca08cc76d",
+ "hash": "c6d0f55abdef",
  "warnings": {
   "channel islands shipping area wind": {
    "key": "channel islands shipping area wind",
@@ -14,15 +14,28 @@
    "message": "Gale now moderated but warning of SW wind F7 remains in force.",
    "missing": 0,
    "lower": 0
+  },
+  "thunderstorm": {
+   "key": "thunderstorm",
+   "colour": "yellow",
+   "level": 1,
+   "name": "Thunderstorm",
+   "area": "Jersey",
+   "hazard": "thunderstorm",
+   "sea": false,
+   "issued": "3:53 a.m. Saturday 19 December",
+   "message": "",
+   "missing": 0,
+   "lower": 0
   }
  },
  "source": "gov.je data feed",
  "fallback": 0,
- "lastFetch": "2026-12-19T03:00:00.0590248Z",
- "snippet": "Yellow - Channel Islands Shipping Area Wind Warning Issued at 02:46 UTC Saturday 19 December Gale now moderated but warning of SW wind F7 remains in force.",
- "checkedAt": "2026-12-19T03:00:00.0590248Z",
- "lastAlertAt": "2026-12-18T20:49:54Z",
- "lastAlertKind": "reissued",
- "lastChangeAt": "2026-12-19T03:04:48Z",
- "lastChange": "orange -> yellow Channel Islands Shipping Area Wind"
+ "lastFetch": "2026-12-19T03:58:35.418852Z",
+ "snippet": "Yellow - Channel Islands Shipping Area Wind Warning Issued at 02:46 UTC Saturday 19 December Gale now moderated but warning of SW wind F7 remains in force. Yell",
+ "checkedAt": "2026-12-19T03:58:35.418852Z",
+ "lastAlertAt": "2026-12-19T03:59:54Z",
+ "lastAlertKind": "new",
+ "lastChangeAt": "2026-12-19T03:59:54Z",
+ "lastChange": "yellow Thunderstorm"
 }
