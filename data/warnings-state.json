@@ -1,17 +1,17 @@
 {
- "severity": "yellow",
- "hash": "c6d0f55abdef",
+ "severity": "orange",
+ "hash": "d95fc0178c4b",
  "warnings": {
   "channel islands shipping area wind": {
    "key": "channel islands shipping area wind",
-   "colour": "yellow",
-   "level": 1,
+   "colour": "orange",
+   "level": 2,
    "name": "Channel Islands Shipping Area Wind",
    "area": "Channel Islands Shipping Area",
    "hazard": "wind",
    "sea": true,
-   "issued": "02:46 UTC Saturday 19 December",
-   "message": "Gale now moderated but warning of SW wind F7 remains in force.",
+   "issued": "08:48 UTC Saturday 19 December",
+   "message": "SW wind F7 backing S with gusts to 45kt imminent.",
    "missing": 0,
    "lower": 0
   },
@@ -31,11 +31,11 @@
  },
  "source": "gov.je data feed",
  "fallback": 0,
- "lastFetch": "2026-12-19T03:58:35.418852Z",
- "snippet": "Yellow - Channel Islands Shipping Area Wind Warning Issued at 02:46 UTC Saturday 19 December Gale now moderated but warning of SW wind F7 remains in force. Yell",
- "checkedAt": "2026-12-19T03:58:35.418852Z",
- "lastAlertAt": "2026-12-19T03:59:54Z",
- "lastAlertKind": "new",
- "lastChangeAt": "2026-12-19T03:59:54Z",
- "lastChange": "yellow Thunderstorm"
+ "lastFetch": "2026-12-19T09:00:00.0470594Z",
+ "snippet": "Orange - Channel Islands Shipping Area Wind Warning Issued at 08:48 UTC Saturday 19 December SW wind F7 backing S with gusts to 45kt imminent. Yellow - Thunders",
+ "checkedAt": "2026-12-19T09:00:00.0470594Z",
+ "lastAlertAt": "2026-12-19T09:04:57Z",
+ "lastAlertKind": "upgraded",
+ "lastChangeAt": "2026-12-19T09:04:57Z",
+ "lastChange": "yellow -> orange Channel Islands Shipping Area Wind"
 }
