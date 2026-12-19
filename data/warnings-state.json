@@ -14,28 +14,15 @@
    "message": "SW wind F6 veering NW F7 soon with gusts to 45kt later.",
    "missing": 0,
    "lower": 0
-  },
-  "thunderstorm": {
-   "key": "thunderstorm",
-   "colour": "yellow",
-   "level": 1,
-   "name": "Thunderstorm",
-   "area": "Jersey",
-   "hazard": "thunderstorm",
-   "sea": false,
-   "issued": "4:50 p.m. Saturday 19 December",
-   "message": "",
-   "missing": 1,
-   "lower": 0
   }
  },
  "source": "gov.je data feed",
  "fallback": 0,
- "lastFetch": "2026-12-19T21:04:32.1285712Z",
+ "lastFetch": "2026-12-19T21:15:00.0423388Z",
  "snippet": "Orange - Channel Islands Shipping Area Wind Warning Issued at 20:41 UTC Saturday 19 December SW wind F6 veering NW F7 soon with gusts to 45kt later.",
- "checkedAt": "2026-12-19T21:04:32.1285712Z",
+ "checkedAt": "2026-12-19T21:15:00.0423388Z",
  "lastAlertAt": "2026-12-19T20:44:54Z",
  "lastAlertKind": "reissued",
- "lastChangeAt": "2026-12-19T20:44:54Z",
- "lastChange": "orange Channel Islands Shipping Area Wind re-issued 20:41 UTC Saturday 19 December (was 14:46 UTC Saturday 19 December)"
+ "lastChangeAt": "2026-12-19T21:19:46Z",
+ "lastChange": "yellow Thunderstorm cleared by gov.je"
 }
