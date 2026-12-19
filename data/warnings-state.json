@@ -1,6 +1,6 @@
 {
  "severity": "orange",
- "hash": "50ef0fb58e4b",
+ "hash": "19dc624dcaed",
  "warnings": {
   "channel islands shipping area wind": {
    "key": "channel islands shipping area wind",
@@ -10,8 +10,8 @@
    "area": "Channel Islands Shipping Area",
    "hazard": "wind",
    "sea": true,
-   "issued": "14:46 UTC Saturday 19 December",
-   "message": "S wind F7 with gusts to 45kt veering NW F7 later.",
+   "issued": "20:41 UTC Saturday 19 December",
+   "message": "SW wind F6 veering NW F7 soon with gusts to 45kt later.",
    "missing": 0,
    "lower": 0
   },
@@ -31,11 +31,11 @@
  },
  "source": "gov.je data feed",
  "fallback": 0,
- "lastFetch": "2026-12-19T17:03:42.9200024Z",
- "snippet": "Orange - Channel Islands Shipping Area Wind Warning Issued at 14:46 UTC Saturday 19 December S wind F7 with gusts to 45kt veering NW F7 later. Yellow - Thunders",
- "checkedAt": "2026-12-19T17:03:42.9200024Z",
- "lastAlertAt": "2026-12-19T17:04:52Z",
+ "lastFetch": "2026-12-19T20:42:08.783189Z",
+ "snippet": "Orange - Channel Islands Shipping Area Wind Warning Issued at 20:41 UTC Saturday 19 December SW wind F6 veering NW F7 soon with gusts to 45kt later. Yellow - Th",
+ "checkedAt": "2026-12-19T20:42:08.783189Z",
+ "lastAlertAt": "2026-12-19T20:44:54Z",
  "lastAlertKind": "reissued",
- "lastChangeAt": "2026-12-19T17:04:52Z",
- "lastChange": "yellow Thunderstorm re-issued 4:50 p.m. Saturday 19 December (was 3:53 a.m. Saturday 19 December)"
+ "lastChangeAt": "2026-12-19T20:44:54Z",
+ "lastChange": "orange Channel Islands Shipping Area Wind re-issued 20:41 UTC Saturday 19 December (was 14:46 UTC Saturday 19 December)"
 }
