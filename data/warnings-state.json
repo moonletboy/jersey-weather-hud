@@ -1,6 +1,6 @@
 {
  "severity": "orange",
- "hash": "b24bb1d7723a",
+ "hash": "4c83b3f23c45",
  "warnings": {
   "channel islands shipping area wind": {
    "key": "channel islands shipping area wind",
@@ -10,19 +10,19 @@
    "area": "Channel Islands Shipping Area",
    "hazard": "wind",
    "sea": true,
-   "issued": "08:45 UTC Sunday 20 December",
-   "message": "N to NW wind F7 with gusts to 45kt imminent.",
+   "issued": "14:45 UTC Sunday 20 December",
+   "message": "N to NW wind F7 with gusts to 45kt continuing.",
    "missing": 0,
    "lower": 0
   }
  },
  "source": "gov.je data feed",
  "fallback": 0,
- "lastFetch": "2026-12-20T09:00:00.0595166Z",
- "snippet": "Orange - Channel Islands Shipping Area Wind Warning Issued at 08:45 UTC Sunday 20 December N to NW wind F7 with gusts to 45kt imminent.",
- "checkedAt": "2026-12-20T09:00:00.0595166Z",
- "lastAlertAt": "2026-12-20T09:04:52Z",
+ "lastFetch": "2026-12-20T14:46:21.5899552Z",
+ "snippet": "Orange - Channel Islands Shipping Area Wind Warning Issued at 14:45 UTC Sunday 20 December N to NW wind F7 with gusts to 45kt continuing.",
+ "checkedAt": "2026-12-20T14:46:21.5899552Z",
+ "lastAlertAt": "2026-12-20T14:49:51Z",
  "lastAlertKind": "reissued",
- "lastChangeAt": "2026-12-20T09:04:52Z",
- "lastChange": "orange Channel Islands Shipping Area Wind re-issued 08:45 UTC Sunday 20 December (was 02:27 UTC Sunday 20 December)"
+ "lastChangeAt": "2026-12-20T14:49:51Z",
+ "lastChange": "orange Channel Islands Shipping Area Wind re-issued 14:45 UTC Sunday 20 December (was 08:45 UTC Sunday 20 December)"
 }
