@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-21T14:50:03Z",
+ "updated": "2026-12-21T20:44:56Z",
  "alerts": [
+  {
+   "at": "2026-12-21T20:44:56Z",
+   "kind": "warning",
+   "title": "JWC: Jersey Met YELLOW wind warning updated (at sea)",
+   "body": "Channel Islands Shipping Area - at sea, not a land warning. NW wind F6 continuing. Issued 20:42 UTC Monday 21 December. Automated alert from Jersey Weather Chat. Official warning issued by Jersey Met, text © States of Jersey: see gov.je.",
+   "sent": 825
+  },
   {
    "at": "2026-12-21T14:50:03Z",
    "kind": "warning",
@@ -132,13 +139,6 @@
    "kind": "warning",
    "title": "JWC: Jersey Met YELLOW wind warning updated (at sea)",
    "body": "Channel Islands Shipping Area - at sea, not a land warning. S wind F7 expected later. Issued 02:46 UTC Thursday 17 December. Automated alert from Jersey Weather Chat. Official warning issued by Jersey Met, text © States of Jersey: see gov.je.",
-   "sent": 828
-  },
-  {
-   "at": "2026-12-16T18:19:47Z",
-   "kind": "warning",
-   "title": "JWC: Jersey Met YELLOW wind warning updated (at sea)",
-   "body": "Channel Islands Shipping Area - at sea, not a land warning. Strong wind temporarily moderated but warning of S wind F7 expected later. Issued 18:13 UTC Wednesday 16 December. Automated alert from Jersey Weather Chat. Official warning issued by Jersey Met, text © States of Jersey: see gov.je.",
    "sent": 828
   }
  ]
