@@ -4150,18 +4150,6 @@ for(let i = firstTodayIdx; i <= nowIdx; i++){
 const v = data.hourly.precipitation[i];
 if(v !== null && v !== undefined) sinceMidnight += v;
 }
-// Safety net: "since midnight" is a running total of a non-negative
-// quantity, so it must never visibly decrease. Open-Meteo's own current-hour
-// figures can occasionally revise down slightly between refreshes (e.g. a
-// trailing-window reading ageing out a burst), so we remember the highest
-// value seen today and never display anything lower than that.
-const clampKey = 'jwc_rain_max_' + todayDate;
-const storedMax = parseFloat(localStorage.getItem(clampKey) || '0');
-if(sinceMidnight > storedMax){
-localStorage.setItem(clampKey, String(sinceMidnight));
-} else if(storedMax > sinceMidnight){
-sinceMidnight = storedMax;
-}
 const dailyLen = data.daily.time.length;
 const yesterday = dailyLen >= 2 ? data.daily.precipitation_sum[dailyLen-2] : null;
 document.getElementById('rainTodayValue').innerHTML = sinceMidnight.toFixed(1) + '<span class="unit">MM</span>';
