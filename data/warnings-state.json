@@ -1,6 +1,6 @@
 {
  "severity": "orange",
- "hash": "f73875b76234",
+ "hash": "015b1bc4c874",
  "warnings": {
   "channel islands shipping area wind": {
    "key": "channel islands shipping area wind",
@@ -10,8 +10,8 @@
    "area": "Channel Islands Shipping Area",
    "hazard": "wind",
    "sea": true,
-   "issued": "09:00 UTC Wednesday 23 December",
-   "message": "W wind F6 especially in the north of the area backing SW later",
+   "issued": "20:43 UTC Wednesday 23 December",
+   "message": "W wind F6 especially in the north backing SW soon.",
    "missing": 0,
    "lower": 0
   },
@@ -31,11 +31,11 @@
  },
  "source": "gov.je data feed",
  "fallback": 0,
- "lastFetch": "2026-12-23T09:30:00.0557529Z",
- "snippet": "Yellow - Channel Islands Shipping Area Wind Warning Issued at 09:00 UTC Wednesday 23 December W wind F6 especially in the north of the area backing SW later Ora",
- "checkedAt": "2026-12-23T09:30:00.0557529Z",
- "lastAlertAt": "2026-12-23T09:34:59Z",
- "lastAlertKind": "new",
- "lastChangeAt": "2026-12-23T09:34:59Z",
- "lastChange": "orange Tide"
+ "lastFetch": "2026-12-23T20:45:00.0541526Z",
+ "snippet": "Yellow - Channel Islands Shipping Area Wind Warning Issued at 20:43 UTC Wednesday 23 December W wind F6 especially in the north backing SW soon. Orange - Tide W",
+ "checkedAt": "2026-12-23T20:45:00.0541526Z",
+ "lastAlertAt": "2026-12-23T20:50:00Z",
+ "lastAlertKind": "reissued",
+ "lastChangeAt": "2026-12-23T20:50:00Z",
+ "lastChange": "yellow Channel Islands Shipping Area Wind re-issued 20:43 UTC Wednesday 23 December (was 09:00 UTC Wednesday 23 December)"
 }
