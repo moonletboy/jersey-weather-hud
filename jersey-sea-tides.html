@@ -678,6 +678,22 @@ html[data-theme="light"] .cfr-card{ background:var(--bg-panel-2); }
 html[data-theme="light"] .day-btn:hover{ background:rgba(0,109,150,0.07); }
 html[data-theme="light"] .fc-modal-backdrop{ background:rgba(12,26,34,0.45); }
 html[data-theme="light"] .fc-modal{ box-shadow:0 20px 50px -20px rgba(12,40,55,0.45); }
+/* Jersey Met tide warning banner - only shown while a tide warning is in force (or the check fails) */
+.tide-warn{ --wc:#ff8c30; margin:14px 0 18px; padding:14px 16px; border:1px solid var(--wc); border-left-width:6px; border-radius:6px; background:var(--bg-panel); }
+.tide-warn[hidden]{ display:none; }
+.tide-warn-item + .tide-warn-item{ margin-top:12px; padding-top:12px; border-top:1px solid var(--wc); }
+.tide-warn-title{ font-family:'Orbitron',sans-serif; font-size:14px; letter-spacing:2px; color:var(--text); margin-bottom:6px; }
+.tide-warn-title::before{ content:'\26A0'; color:var(--wc); margin-right:8px; }
+.tide-warn-text{ font-size:12px; color:var(--text); line-height:1.6; }
+.tide-warn-text ul{ margin:6px 0 0 18px; }
+.tide-warn-src{ font-size:10px; color:var(--dim); line-height:1.6; margin-top:8px; }
+.tide-warn-src a{ color:var(--cyan); }
+/* high tides covered by a Jersey Met tide warning */
+.cfr-card.met{ border:2px solid var(--mc); }
+.cfr-badge.met{ color:#05080d; background:var(--mc); border-color:var(--mc); white-space:nowrap; }
+.met-chip{ display:inline-block; font-size:9.5px; font-weight:700; letter-spacing:1px; color:#05080d; background:var(--mc); border-radius:3px; padding:2px 6px; white-space:nowrap; }
+.tide-list-row .met-chip{ margin-left:8px; }
+#tideHeroMet{ margin-top:8px; }
 </style>
 
 </head>
@@ -707,6 +723,12 @@ html[data-theme="light"] .fc-modal{ box-shadow:0 20px 50px -20px rgba(12,40,55,0
 <a href="jersey-spout-watch.html">SPOUT WATCH</a>
 </nav>
 <p class="seo-intro">Jersey tide times and sea conditions: high and low water, wave height, swell, sea temperature and coastal flood risk around the Channel Islands.</p>
+
+<!-- JERSEY MET TIDE WARNING -->
+<div class="tide-warn" id="tideWarn" role="status" hidden>
+<div id="tideWarnList"></div>
+<div class="tide-warn-src">Source: Jersey Met / Government of Jersey. Warning text &copy; States of Jersey. Automated check, may lag behind the official page. <a href="https://www.gov.je/weather/jerseywarnings" target="_blank" rel="noopener">View official warnings &rarr;</a></div>
+</div>
 
 <!-- SEA STATE HERO -->
 <section>
@@ -879,6 +901,7 @@ Shows how far the sea surface temperature around Jersey currently differs from t
 <div class="tide-next-time" id="tideNextTime">--:--</div>
 <div class="tide-next-height" id="tideNextHeight">&mdash;</div>
 <div class="tide-state" id="tideState">&mdash;</div>
+<div id="tideHeroMet"></div>
 </div>
 <div>
 <div class="tide-countdown" id="tideCountdown">--:--</div>
@@ -1448,7 +1471,7 @@ const upcoming = events.slice(Math.max(0, nextIdx), Math.max(0, nextIdx) + 8);
 let listHtml = '';
 upcoming.forEach((e, i) => {
 listHtml += `
-<div class="tide-list-row ${i===0?'is-next':''}">
+<div class="tide-list-row ${i===0?'is-next':''}" data-type="${e.type}" data-dt="${e.dt.getTime()}">
 <div class="tide-list-date">${e.dateText}</div>
 <div class="tide-list-type ${e.type}">${e.type === 'high' ? 'HIGH' : 'LOW'}</div>
 <div class="tide-list-time">${e.time}</div>
@@ -1459,6 +1482,7 @@ document.getElementById('tideList').innerHTML = listHtml;
 
 buildTideCurve(events, now);
 buildFloodRisk();
+markTideRows();
 
 if(marineData) checkMarineAdvisory(marineData);
 
@@ -1670,6 +1694,32 @@ partial: (pressure === null || windKn === null || waveH === null)
 };
 }
 
+// The warning feed gives no start or end time, so while a tide warning is in force we flag the next
+// high water, plus any other high water still to come today.
+var metTide = null;   // the most severe Jersey Met tide warning in force, e.g. { colour:'orange' }
+function metFor(ev){
+if(!metTide || ev.type !== 'high') return null;
+const now = new Date();
+const next = tideEvents.find(e => e.type === 'high' && e.dt > now);
+if(!next || ev.dt <= now) return null;
+return (ev.dt.getTime() === next.dt.getTime() || ev.dt.toDateString() === now.toDateString()) ? metTide : null;
+}
+function metChip(m){
+const colour = String(m.colour || 'orange').toLowerCase();
+return '<span class="met-chip" style="--mc:' + (TIDE_WARN_COLOURS[colour] || TIDE_WARN_COLOURS.orange) + '">JERSEY MET ' + (TIDE_WARN_COLOURS[colour] ? colour.toUpperCase() : 'TIDE') + ' WARNING</span>';
+}
+function markTideRows(){
+document.querySelectorAll('#tideList .tide-list-row').forEach(function(row){
+const old = row.querySelector('.met-chip'); if(old) old.remove();
+const m = metFor({ type:row.dataset.type, dt:new Date(+row.dataset.dt) });
+if(m) row.querySelector('.tide-list-type').insertAdjacentHTML('beforeend', metChip(m));
+});
+const now = new Date();
+const next = tideEvents.find(e => e.dt > now);
+const m = next ? metFor(next) : null;
+document.getElementById('tideHeroMet').innerHTML = m ? metChip(m) : '';
+}
+
 function buildFloodRisk(){
 const grid = document.getElementById('cfrGrid');
 const sum = document.getElementById('cfrSummary');
@@ -1697,6 +1747,11 @@ line = '<b>' + whenOf(worst.ev) + '</b> is the one to watch' + (worst.a.drivers.
 }
 if(anyPartial) line += ' <span style="color:var(--amber);">Some wind, pressure or wave data is missing, so the rating may be understated.</span>';
 sum.innerHTML = '<span class="cfr-badge ' + worst.a.rating + '">' + worst.a.rating + '</span><div class="cfr-summary-text">' + line + '</div>';
+// an official warning outranks our own estimate
+const flagged = rows.filter(r => metFor(r.ev));
+if(flagged.length){
+sum.innerHTML = metChip(metTide) + '<div class="cfr-summary-text"><b>' + flagged.map(r => whenOf(r.ev)).join('</b> and <b>') + '</b> &mdash; take care around high water. Check gov.je for exactly which tides the warning covers.</div>';
+}
 
 grid.innerHTML = rows.map(({ev, a}) => {
 const pressTxt = a.pressure !== null ? Math.round(a.pressure) + ' hPa' + (a.surge >= 0.05 ? ' (+' + a.surge.toFixed(2) + 'm)' : '') : '&mdash;';
@@ -1715,21 +1770,23 @@ const wallTxt = a.otRating === 'HIGH' ? 'LIKELY &middot; ' + a.coast.toUpperCase
 const wallCls = a.otRating === 'HIGH' ? 'bad' : a.otRating === 'ELEVATED' ? 'warn' : '';
 const levelCls = a.tidePts >= 3 ? 'bad' : a.tidePts >= 1 ? 'warn' : '';
 const date = ev.dt.toLocaleDateString('en-GB', {weekday:'short', day:'numeric', month:'short'}).toUpperCase();
+const met = metFor(ev);
+const metColour = met ? (TIDE_WARN_COLOURS[String(met.colour).toLowerCase()] || TIDE_WARN_COLOURS.orange) : '';
 return `
-<div class="cfr-card ${a.rating}">
+<div class="cfr-card ${a.rating}${met ? ' met' : ''}" style="${met ? '--mc:' + metColour : ''}">
 <div class="cfr-card-top">
 <div>
 <div class="cfr-when">${ev.time}</div>
 <div class="cfr-date">${date}</div>
 </div>
-<span class="cfr-badge ${a.rating}">${a.rating}</span>
+${met ? '<span class="cfr-badge met">MET ' + String(met.colour).toUpperCase() + '</span>' : '<span class="cfr-badge ' + a.rating + '">' + a.rating + '</span>'}
 </div>
 <div class="cfr-row"><span class="k">HIGH WATER</span><span class="v ${levelCls}">${ev.heightM.toFixed(1)}m</span></div>
 <div class="cfr-row"><span class="k">PRESSURE</span><span class="v ${pressCls}">${pressTxt}</span></div>
 <div class="cfr-row"><span class="k">WIND</span><span class="v ${windCls}">${windTxt}</span></div>
 <div class="cfr-row"><span class="k">WAVES</span><span class="v ${waveCls}">${waveTxt}</span></div>
-<div class="cfr-row"><span class="k">WAVES OVER SEA WALLS</span><span class="v ${wallCls}">${wallTxt}</span></div>
-<div class="cfr-drivers">${a.drivers.length ? 'Driven by: ' + a.drivers.join(', ') + '.' : 'No significant drivers.'}</div>
+<div class="cfr-row"><span class="k">WAVES OVER SEA WALLS</span><span class="v ${wallCls}">${met && a.otRating === 'LOW' ? 'SEE MET WARNING' : wallTxt}</span></div>
+<div class="cfr-drivers">${met ? 'Jersey Met tide warning in force. Our own estimate for this tide: ' + a.rating + '.' : a.drivers.length ? 'Driven by: ' + a.drivers.join(', ') + '.' : 'No significant drivers.'}</div>
 </div>`;
 }).join('');
 }
@@ -1898,6 +1955,60 @@ document.getElementById('tideCountdown').textContent = formatCountdown(nextTideD
 const nav = document.querySelector('nav.tabs'), a = nav && nav.querySelector('a.active');
 if(a && nav.scrollWidth > nav.clientWidth){ nav.scrollLeft = Math.max(0, a.offsetLeft - 20); }
 })();
+/* ---- Jersey Met tide warning: same feed as the home page, re-read every 2 minutes ---- */
+const TIDE_WARN_COLOURS = { yellow:'#e0d341', orange:'#ff8c30', amber:'#ff8c30', red:'#ff4b5c' };
+let tideWarnLastOk = 0;
+function showTideWarnings(list){
+  const banner = document.getElementById('tideWarn');
+  const wrap = document.getElementById('tideWarnList');
+  wrap.textContent = '';
+  banner.hidden = !list.length;
+  metTide = list.find(function(w){ return w.colour; }) || null;
+  buildFloodRisk();
+  markTideRows();
+  list.forEach(function(w){
+    const colour = String(w.colour || 'orange').toLowerCase();
+    const item = document.createElement('div'); item.className = 'tide-warn-item';
+    const title = document.createElement('div'); title.className = 'tide-warn-title';
+    title.textContent = w.title || (colour.toUpperCase() + ' TIDE WARNING');
+    const text = document.createElement('div'); text.className = 'tide-warn-text';
+    const issued = String(w.issued || '').replace(/^\s*issued\s+(at\s+)?/i, '').replace(/[\s.]+$/, '').replace(/\s+\d{4}$/, '');
+    text.textContent = (w.message || 'See gov.je for the full warning.') + (issued ? ' Issued ' + issued + '.' : '');
+    if(w.impacts && w.impacts.length){
+      const ul = document.createElement('ul');
+      w.impacts.forEach(function(t){ const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+      text.appendChild(ul);
+    }
+    banner.style.setProperty('--wc', TIDE_WARN_COLOURS[colour] || TIDE_WARN_COLOURS.orange);
+    item.appendChild(title); item.appendChild(text); wrap.appendChild(item);
+  });
+}
+async function loadTideWarning(){
+  try{
+    const res = await fetch(WARNINGS_API_URL + (WARNINGS_API_URL.includes('?') ? '&' : '?') + 'action=warnings&t=' + Date.now());
+    const data = await res.json();
+    if(data.ok === false || data.severity === 'unknown') throw new Error(data.error || 'warnings check reported a problem');
+    let list = [];
+    if(Array.isArray(data.warnings)){
+      const rank = { yellow:1, amber:2, orange:2, red:3 };
+      list = data.warnings.filter(function(w){ return /tide|tidal|coastal/i.test(w.type || ''); })
+        .sort(function(a, b){ return (rank[String(b.colour).toLowerCase()] || 0) - (rank[String(a.colour).toLowerCase()] || 0); });
+    }else if(data.severity !== 'none' && /tide|tidal|coastal flood/i.test(data.text || '')){
+      list = [{ colour:data.severity, title:'TIDE WARNING IN FORCE', message:data.text }];
+    }
+    showTideWarnings(list);
+    tideWarnLastOk = Date.now();
+  }catch(e){
+    console.error('tide warning check failed', e);
+    if(!tideWarnLastOk || Date.now() - tideWarnLastOk > 30 * 60 * 1000){
+      showTideWarnings([{ title:'COULDN\u2019T CHECK TIDE WARNINGS', message:'Please check the official warnings page below.' }]);
+    }
+  }
+}
+loadTideWarning();
+setInterval(loadTideWarning, 2 * 60 * 1000);
+document.addEventListener('visibilitychange', function(){ if(!document.hidden && Date.now() - tideWarnLastOk > 60 * 1000) loadTideWarning(); });
+
 </script>
 
 </html>
