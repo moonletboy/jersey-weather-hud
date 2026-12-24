@@ -1,6 +1,6 @@
 {
  "severity": "yellow",
- "hash": "23cee874804c",
+ "hash": "0aeaf17aed95",
  "warnings": {
   "channel islands shipping area wind": {
    "key": "channel islands shipping area wind",
@@ -10,19 +10,19 @@
    "area": "Channel Islands Shipping Area",
    "hazard": "wind",
    "sea": true,
-   "issued": "08:44 UTC Thursday 24 December",
-   "message": "W to SW wind F6 imminent.",
+   "issued": "14:55 UTC Thursday 24 December",
+   "message": "SW wind F6 continuing.",
    "missing": 0,
    "lower": 0
   }
  },
  "source": "gov.je data feed",
  "fallback": 0,
- "lastFetch": "2026-12-24T09:00:52.0052625Z",
- "snippet": "Yellow - Channel Islands Shipping Area Wind Warning Issued at 08:44 UTC Thursday 24 December W to SW wind F6 imminent.",
- "checkedAt": "2026-12-24T09:00:52.0052625Z",
- "lastAlertAt": "2026-12-24T09:04:58Z",
+ "lastFetch": "2026-12-24T15:00:00.0594846Z",
+ "snippet": "Yellow - Channel Islands Shipping Area Wind Warning Issued at 14:55 UTC Thursday 24 December SW wind F6 continuing.",
+ "checkedAt": "2026-12-24T15:00:00.0594846Z",
+ "lastAlertAt": "2026-12-24T15:05:00Z",
  "lastAlertKind": "reissued",
- "lastChangeAt": "2026-12-24T09:04:58Z",
- "lastChange": "orange Tide cleared by gov.je"
+ "lastChangeAt": "2026-12-24T15:05:00Z",
+ "lastChange": "yellow Channel Islands Shipping Area Wind re-issued 14:55 UTC Thursday 24 December (was 08:44 UTC Thursday 24 December)"
 }
