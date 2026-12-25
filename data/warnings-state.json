@@ -1,14 +1,28 @@
 {
- "severity": "none",
- "hash": "",
- "warnings": {},
- "source": "Apps Script page check",
+ "severity": "yellow",
+ "hash": "e2c3a671def0",
+ "warnings": {
+  "tide": {
+   "key": "tide",
+   "colour": "yellow",
+   "level": 1,
+   "name": "Tide",
+   "area": "Jersey",
+   "hazard": "tide",
+   "sea": false,
+   "issued": "10:28 a.m. Friday 25 December",
+   "message": "",
+   "missing": 0,
+   "lower": 0
+  }
+ },
+ "source": "gov.je data feed",
  "fallback": 0,
- "lastFetch": "2026-12-25T01:40:26.199Z",
- "snippet": "",
- "checkedAt": "2026-12-25T01:40:26.199Z",
- "lastAlertAt": "2026-12-24T15:05:00Z",
- "lastAlertKind": "reissued",
- "lastChangeAt": "2026-12-25T01:44:47Z",
- "lastChange": "yellow Channel Islands Shipping Area Wind cleared by gov.je"
+ "lastFetch": "2026-12-25T10:30:00.023108Z",
+ "snippet": "Yellow - Tide Warning Issued at 10:28 a.m. Friday 25 December",
+ "checkedAt": "2026-12-25T10:30:00.023108Z",
+ "lastAlertAt": "2026-12-25T10:35:19Z",
+ "lastAlertKind": "new",
+ "lastChangeAt": "2026-12-25T10:35:19Z",
+ "lastChange": "yellow Tide"
 }
