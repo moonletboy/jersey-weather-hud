@@ -1,6 +1,6 @@
 {
  "severity": "orange",
- "hash": "fffadb321834",
+ "hash": "06e0cef4d4ed",
  "warnings": {
   "tide": {
    "key": "tide",
@@ -12,7 +12,7 @@
    "sea": false,
    "issued": "10:28 a.m. Friday 25 December",
    "message": "",
-   "missing": 0,
+   "missing": 1,
    "lower": 0
   },
   "channel islands shipping area wind": {
@@ -31,9 +31,9 @@
  },
  "source": "gov.je data feed",
  "fallback": 0,
- "lastFetch": "2026-12-26T09:00:00.0614775Z",
+ "lastFetch": "2026-12-26T10:55:46.3790892Z",
  "snippet": "Orange - Channel Islands Shipping Area Wind Warning Issued at 08:47 UTC Saturday 26 December SW wind F6 continuing, increasing F7 with gusts 45 kts then veering",
- "checkedAt": "2026-12-26T09:00:00.0614775Z",
+ "checkedAt": "2026-12-26T10:55:46.3790892Z",
  "lastAlertAt": "2026-12-26T09:05:06Z",
  "lastAlertKind": "reissued",
  "lastChangeAt": "2026-12-26T09:05:06Z",
