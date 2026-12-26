@@ -1,6 +1,6 @@
 {
  "severity": "orange",
- "hash": "0a6a300343e7",
+ "hash": "22411e7b1c92",
  "warnings": {
   "channel islands shipping area wind": {
    "key": "channel islands shipping area wind",
@@ -13,14 +13,14 @@
    "issued": "14:45 UTC Saturday 26 December",
    "message": "SW wind F7 with gusts to 45kt veering W to NW imminent.",
    "missing": 0,
-   "lower": 0
+   "lower": 1
   }
  },
  "source": "gov.je data feed",
  "fallback": 0,
- "lastFetch": "2026-12-26T15:00:00.05109Z",
- "snippet": "Orange - Channel Islands Shipping Area Wind Warning Issued at 14:45 UTC Saturday 26 December SW wind F7 with gusts to 45kt veering W to NW imminent.",
- "checkedAt": "2026-12-26T15:00:00.05109Z",
+ "lastFetch": "2026-12-26T21:00:00.0417591Z",
+ "snippet": "Yellow - Channel Islands Shipping Area Wind Warning Issued at 20:53 UTC Saturday 26 December W wind F7 continuing.",
+ "checkedAt": "2026-12-26T21:00:00.0417591Z",
  "lastAlertAt": "2026-12-26T15:04:58Z",
  "lastAlertKind": "reissued",
  "lastChangeAt": "2026-12-26T15:04:58Z",
