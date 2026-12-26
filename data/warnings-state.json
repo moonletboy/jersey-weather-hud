@@ -1,6 +1,6 @@
 {
- "severity": "yellow",
- "hash": "02c0b0c9514d",
+ "severity": "orange",
+ "hash": "b033ae87fccf",
  "warnings": {
   "tide": {
    "key": "tide",
@@ -17,25 +17,25 @@
   },
   "channel islands shipping area wind": {
    "key": "channel islands shipping area wind",
-   "colour": "yellow",
-   "level": 1,
+   "colour": "orange",
+   "level": 2,
    "name": "Channel Islands Shipping Area Wind",
    "area": "Channel Islands Shipping Area",
    "hazard": "wind",
    "sea": true,
-   "issued": "14:46 UTC Friday 25 December",
-   "message": "S to SW wind F7 especially in the north of the area expected later.",
+   "issued": "02:30 UTC Saturday 26 December",
+   "message": "SW wind F7 with gust to 45kt expected soon.",
    "missing": 0,
    "lower": 0
   }
  },
  "source": "gov.je data feed",
  "fallback": 0,
- "lastFetch": "2026-12-25T15:00:00.0517979Z",
- "snippet": "Yellow - Channel Islands Shipping Area Wind Warning Issued at 14:46 UTC Friday 25 December S to SW wind F7 especially in the north of the area expected later. Y",
- "checkedAt": "2026-12-25T15:00:00.0517979Z",
- "lastAlertAt": "2026-12-25T15:05:01Z",
- "lastAlertKind": "new",
- "lastChangeAt": "2026-12-25T15:05:01Z",
- "lastChange": "yellow Channel Islands Shipping Area Wind"
+ "lastFetch": "2026-12-26T02:32:35.6792997Z",
+ "snippet": "Orange - Channel Islands Shipping Area Wind Warning Issued at 02:30 UTC Saturday 26 December SW wind F7 with gust to 45kt expected soon. Yellow - Tide Warning I",
+ "checkedAt": "2026-12-26T02:32:35.6792997Z",
+ "lastAlertAt": "2026-12-26T02:35:07Z",
+ "lastAlertKind": "upgraded",
+ "lastChangeAt": "2026-12-26T02:35:07Z",
+ "lastChange": "yellow -> orange Channel Islands Shipping Area Wind"
 }
