@@ -1062,13 +1062,15 @@
   function buildGear(){
     var nav = document.querySelector('nav.tabs');
     if(!nav || nav.parentNode.classList.contains('jwcs-navbar')) return;
-    /* TRAVEL tab, added here so every page gets it without editing each one */
-    if(!nav.querySelector('a[href="jersey-travel.html"]')){
-      var travel = document.createElement('a');
+    /* TRAVEL tab, added here so every page gets it without editing each one; it sits second, next to LIVE OPS,
+       so phones show it without swiping */
+    var travel = nav.querySelector('a[href="jersey-travel.html"]');
+    if(!travel){
+      travel = document.createElement('a');
       travel.href = 'jersey-travel.html';
       travel.textContent = 'TRAVEL';
-      nav.appendChild(travel);
     }
+    nav.insertBefore(travel, nav.children[1] || null);
     /* move the tab bar's sticky position, spacing and background onto a new row that holds the tabs and the gear */
     var cs = window.getComputedStyle(nav);
     var bar = document.createElement('div');
