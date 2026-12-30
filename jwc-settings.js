@@ -568,7 +568,7 @@
     '.jwcs-navbar>nav.tabs.jwcs-more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 30px),transparent)}',
     /* seven tabs + the gear: slightly tighter tabs on computers so every tab fits in the 1180px page width
        (measured with the real Orbitron font: the seven tabs were 125px too wide) */
-    '@media (min-width:900px){.jwcs-navbar>nav.tabs{gap:6px}.jwcs-navbar>nav.tabs a{padding-left:12px;padding-right:12px;letter-spacing:1.4px;font-size:10.5px}}',
+    '@media (min-width:900px){.jwcs-navbar>nav.tabs{gap:4px}.jwcs-navbar>nav.tabs a{padding-left:8px;padding-right:8px;letter-spacing:.8px;font-size:10px}}',
     '.jwcs-gear{position:relative;flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;min-width:44px;padding:0 11px;border:1px solid var(--gear-line,rgba(233,246,245,.38));border-radius:6px;background:transparent;color:var(--text,#e9f6f5);cursor:pointer;font-family:"Orbitron",sans-serif;font-size:10px;letter-spacing:2px;transition:color .2s ease,border-color .2s ease}',
     '.jwcs-gear:hover,.jwcs-gear[aria-expanded="true"]{color:var(--cyan,#4cd3ff);border-color:var(--cyan,#4cd3ff)}',
     '.jwcs-gear svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;transition:transform .5s cubic-bezier(.2,.8,.2,1)}',
@@ -1062,6 +1062,13 @@
   function buildGear(){
     var nav = document.querySelector('nav.tabs');
     if(!nav || nav.parentNode.classList.contains('jwcs-navbar')) return;
+    /* TRAVEL tab, added here so every page gets it without editing each one */
+    if(!nav.querySelector('a[href="jersey-travel.html"]')){
+      var travel = document.createElement('a');
+      travel.href = 'jersey-travel.html';
+      travel.textContent = 'TRAVEL';
+      nav.appendChild(travel);
+    }
     /* move the tab bar's sticky position, spacing and background onto a new row that holds the tabs and the gear */
     var cs = window.getComputedStyle(nav);
     var bar = document.createElement('div');

@@ -6,10 +6,11 @@
 <script src="jwc-settings.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex">
+<meta name="description" content="Will the weather disrupt Jersey flights and ferries? A five day outlook for flights, St Malo, Poole and Portsmouth from Jersey Weather Chat.">
+<link rel="canonical" href="https://jerseyweatherchat.com/jersey-travel.html">
 <meta name="theme-color" content="#000000">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<title>Jersey Travel Watch (test) | Jersey Weather Chat</title>
+<title>Jersey Travel Watch: Flights &amp; Ferries Weather | Jersey Weather Chat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -1323,6 +1324,12 @@ html[data-theme="light"] .now-head .now-temp{ text-shadow:none; }
 .tv-scene{display:block;width:calc(100% + 36px);margin:-18px -18px 14px;height:74px;background:linear-gradient(#0a1a2e,#07111c);}
 @media(prefers-reduced-motion:reduce){.tvm-pulse{animation:none;}}
 </style>
+<style>
+.tv-rep{margin:12px 0;border-top:1px solid var(--line);padding-top:12px;font-size:12px;line-height:1.6;}
+.tv-rep-b{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:8px 0;}
+.tv-rep button{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--text);background:var(--bg-panel-2);border:1px solid var(--cyan);border-radius:8px;padding:12px 4px;cursor:pointer;}
+.tv-rep button:disabled{opacity:.4;cursor:default;}
+</style>
 </head>
 <body>
 <div class="scanline"></div>
@@ -1359,6 +1366,7 @@ html[data-theme="light"] .now-head .now-temp{ text-shadow:none; }
 <h4 class="tv-sec">AT THE OTHER END</h4>
 <div class="tv-dest" id="dest"></div>
 </details>
+<div class="tv-box" id="score" hidden></div>
 <div class="tv-foot">
 <p>Ratings are our own rough rules of thumb, not airline or ferry operating limits. Fog is hard for forecast models to get right. Wave height is taken from one point part-way along each route.</p>
 <p>Check before you travel: <a href="https://www.jerseyairport.com/" target="_blank" rel="noopener">Jersey Airport</a> · <a href="https://www.dfds.com/en/passenger-ferries/ferry-crossings/ferries-from-jersey" target="_blank" rel="noopener">DFDS Ferries</a> · Data: Open-Meteo</p>
@@ -1447,7 +1455,7 @@ function draw(){
   if(s.l<0) why='Not enough forecast to say yet.';
   else if(s.l===0) why='No weather problems expected.';
   else why=s.worst.why.charAt(0).toUpperCase()+s.worst.why.slice(1)+', around '+hh(s.worst.h)+'.';
-  return '<div class="tv-card g'+s.l+'"><canvas class="tv-scene" data-r="'+r+'" aria-hidden="true"></canvas><h4>'+rt.icon+' '+rt.name+'</h4><span class="tv-pill '+cls(s.l)+'">'+(s.l<0?'NO DATA':WORD[s.l])+'</span><div class="tv-why">'+why+'</div><details data-r="'+r+'"'+(open[r]?' open':'')+'><summary>MORE DETAIL</summary><div class="tv-sub">'+rt.sub+' · 06:00 TO 22:00</div><div class="tv-strip">'+s.hours.map(function(h){return '<i class="'+cls(h.l)+'" title="'+h.h+':00 '+(h.why||'no data')+'"></i>';}).join('')+'</div><div class="tv-axis"><span>06:00</span><span>14:00</span><span>22:00</span></div>'+extras(r,dates[sel],s)+'</details></div>';
+  return '<div class="tv-card g'+s.l+'"><canvas class="tv-scene" data-r="'+r+'" aria-hidden="true"></canvas><h4>'+rt.icon+' '+rt.name+'</h4><span class="tv-pill '+cls(s.l)+'">'+(s.l<0?'NO DATA':WORD[s.l])+'</span><div class="tv-why">'+why+'</div>'+reportBox(r,dates[sel])+'<details data-r="'+r+'"'+(open[r]?' open':'')+'><summary>MORE DETAIL</summary><div class="tv-sub">'+rt.sub+' · 06:00 TO 22:00</div><div class="tv-strip">'+s.hours.map(function(h){return '<i class="'+cls(h.l)+'" title="'+h.h+':00 '+(h.why||'no data')+'"></i>';}).join('')+'</div><div class="tv-axis"><span>06:00</span><span>14:00</span><span>22:00</span></div>'+extras(r,dates[sel],s)+'</details></div>';
  }).join('');
  $('dest').innerHTML=DEST.map(function(p,k){
   var dd=data.dest&&data.dest[k]&&data.dest[k].daily, i=dd?dd.time.indexOf(dates[sel]):-1;
@@ -1659,6 +1667,56 @@ function scenes(ts){
   water(7,'rgba(76,211,255,.38)');
  });
 }
+/* member reports. They stay switched off until the Apps Script answers with travel:true,
+   so nothing is ever sent to a backend that would not know what to do with it. */
+var KEYS=['FLIGHTS','ST MALO','POOLE','PORTSMOUTH'], reports=null, note={}, sending=false;
+var OUT=[['ontime','ON TIME'],['late','LATE'],['rough','ROUGH TRIP'],['cancelled','CANCELLED']];
+function today(){return new Date().toLocaleDateString('en-CA',{timeZone:'Europe/London'});}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+function reportBox(r,date){
+ if(!reports||date>today()) return '';
+ var list=reports.filter(function(q){return q.route===KEYS[r]&&q.date===date;});
+ var counts=OUT.map(function(o){var n=list.filter(function(q){return q.outcome===o[0];}).length;return n?o[1].toLowerCase()+': '+n:'';}).filter(Boolean).join(' · ');
+ var done=store('tv-rep-'+KEYS[r]+'-'+date);
+ return '<div class="tv-rep"><b>DID YOU TRAVEL TODAY?</b><div class="tv-rep-b">'+OUT.map(function(o){return '<button type="button" data-r="'+r+'" data-o="'+o[0]+'"'+(done||sending?' disabled':'')+'>'+o[1]+'</button>';}).join('')+'</div>'+
+  (note[r]?'<div class="r1" role="alert">'+esc(note[r])+'</div>':done?'<div class="r0">Thanks, your report is in.</div>':'')+
+  '<div class="rx">Member reports: '+(counts||'none yet')+'</div></div>';
+}
+function scorecard(){
+ if(!reports) return;
+ /* one verdict per route per day: did the forecast rating match what most members saw? */
+ var days={};
+ reports.forEach(function(q){
+  var p=Number(q.predicted); if(q.predicted===''||!(p>=0)) return;
+  var k=q.route+'|'+q.date, d=days[k]||(days[k]={n:0,right:0});
+  d.n++; if((p===0)===(q.outcome==='ontime')) d.right++;
+ });
+ var all=Object.keys(days).map(function(k){return days[k];}).filter(function(d){return d.right*2!==d.n;});
+ var good=all.filter(function(d){return d.right*2>d.n;}).length;
+ $('score').hidden=false; $('score').innerHTML='<h4>HOW DID WE DO?</h4>'+(all.length<5?'We’ll show a score once members have reported enough trips.':'<b>'+good+' out of '+all.length+'</b> route days matched what members reported.<br><span class="rx">Based on member reports, which may include delays not caused by weather.</span>');
+}
+function loadReports(){
+ return call('travel_reports&t='+Date.now()).then(function(j){
+  if(j.travel!==true||j.status!=='ok'||!Array.isArray(j.reports)) return;
+  reports=j.reports; scorecard(); if(data) draw();
+ }).catch(function(){});
+}
+$('routes').addEventListener('click',function(e){
+ var b=e.target.closest('button[data-o]'); if(!b||sending||!reports) return;
+ var r=+b.getAttribute('data-r'), date=data.dates[sel];
+ var pin=store('tv-pin')||window.prompt('Community PIN (ask in the Facebook group)');
+ if(!pin) return;
+ var fd=new FormData(), l=daySummary(r,date).l;
+ fd.append('action','travel_report'); fd.append('route',KEYS[r]); fd.append('outcome',b.getAttribute('data-o'));
+ fd.append('date',date); fd.append('predicted',l<0?'':l); fd.append('pin',pin.trim());
+ sending=true; delete note[r]; draw();
+ fetch(API,{method:'POST',body:fd}).then(function(x){return x.json();}).then(function(j){
+  if(j.status!=='ok'){store('tv-pin','');throw new Error(j.message||'Not accepted. Please check the PIN.');}
+  store('tv-pin',pin.trim()); store('tv-rep-'+KEYS[r]+'-'+date,'1');
+  reports.push({route:KEYS[r],outcome:b.getAttribute('data-o'),date:date,predicted:l<0?'':l});
+ }).catch(function(err){note[r]=err.message==='Failed to fetch'?'Could not send. Please try again.':err.message;})
+ .then(function(){sending=false; scorecard(); draw();});
+});
 function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ PLAY';}
 $('play').addEventListener('click',function(){
  if(timer){stop();return;}
@@ -1699,6 +1757,7 @@ tick();setInterval(tick,1000);
 load();setInterval(load,15*60*1000);
 loadWarnings();setInterval(loadWarnings,5*60*1000);
 loadLive();setInterval(loadLive,10*60*1000);
+loadReports();setInterval(loadReports,5*60*1000);
 loadTides();setInterval(loadTides,3*3600*1000);
 })();
 </script>
