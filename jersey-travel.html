@@ -1256,6 +1256,17 @@ html[data-theme="light"] .now-head .now-temp{ text-shadow:none; }
 .tv-day b{display:block;font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:2px;color:var(--cyan);margin-bottom:8px;}
 .tv-day.sel{border-color:var(--cyan);box-shadow:0 0 16px rgba(76,211,255,.25);}
 .tv-chip{display:inline-block;font-size:9px;font-weight:800;border:1px solid currentColor;border-radius:3px;padding:2px 3px;margin:2px;}
+.tv-day .tv-chip{display:block;margin:4px 0 0;font-size:9.5px;padding:4px 2px;}
+.tv-box{background:var(--bg-panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px;font-size:11.5px;line-height:1.8;}
+.tv-box h4,.tv-sec{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:2px;color:var(--cyan);margin-bottom:6px;}
+.tv-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0;}
+.tv-stats div{background:var(--bg-panel-2);border-radius:8px;padding:8px 10px;font-size:9.5px;letter-spacing:1px;color:var(--dim);}
+.tv-stats b{display:block;font-size:13px;letter-spacing:0;color:var(--text);margin-top:3px;}
+.tv-best{font-size:11.5px;line-height:1.6;margin-top:10px;}
+.tv-card details{margin-top:10px;} .tv-card summary{cursor:pointer;font-size:10.5px;letter-spacing:2px;color:var(--cyan);font-weight:700;}
+.tv-card table{width:100%;border-collapse:collapse;font-size:10.5px;margin-top:8px;}
+.tv-card th{color:var(--dim);font-weight:400;text-align:left;padding:4px 2px;}
+.tv-card td{padding:5px 2px;border-top:1px solid var(--line);}
 .tv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:26px;}
 .tv-card{position:relative;background:var(--bg-panel);border:1px solid var(--line);border-radius:12px;padding:18px;}
 .tv-card h4{font-family:'Orbitron',sans-serif;font-size:13px;letter-spacing:2px;}
@@ -1265,7 +1276,7 @@ html[data-theme="light"] .now-head .now-temp{ text-shadow:none; }
 .tv-why{font-size:11.5px;line-height:1.7;margin:10px 0 12px;}
 .tv-strip{display:flex;gap:2px;} .tv-strip i{flex:1;height:14px;border-radius:2px;background:currentColor;}
 .tv-axis{display:flex;justify-content:space-between;font-size:9px;color:var(--dim);margin-top:4px;}
-.tv-dest{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px;}
+.tv-dest{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:22px;}
 .tv-dest div{background:var(--bg-panel-2);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;font-size:11px;line-height:1.8;}
 .tv-dest .ic{font-size:28px;line-height:1.3;display:block;}
 .tv-foot{font-size:11px;color:var(--dim);line-height:1.8;} .tv-foot a{color:var(--cyan);}
@@ -1290,8 +1301,11 @@ html[data-theme="light"] .now-head .now-temp{ text-shadow:none; }
 <a href="jersey-travel.html" class="active">TRAVEL</a>
 </nav>
 <div class="tv-banner"><b class="r1">TEST PAGE.</b> This shows how rough the <b>weather</b> looks for travel. It does not know about timetables, cancellations or delays, so always check with the airline or ferry company.</div>
+<div class="tv-box" id="warn">Checking Jersey Met warnings…</div>
+<div class="tv-box" id="live"><h4>RIGHT NOW AT JERSEY AIRPORT</h4>Loading…</div>
 <div class="sec-head"><h3>PICK A DAY</h3><div class="bar"></div><div class="tag" id="status">LOADING</div></div>
 <div class="tv-days" id="days"></div>
+<div class="tv-box" id="dayinfo"></div>
 <div class="sec-head"><h3>ROUTE OUTLOOK · 06:00–22:00</h3><div class="bar"></div></div>
 <div class="tv-grid" id="routes"></div>
 <div class="sec-head"><h3>AT THE OTHER END</h3><div class="bar"></div></div>
@@ -1311,9 +1325,11 @@ var ROUTES=[
  {id:'fast',icon:'⛴',name:'POOLE',sub:'FAST FERRY',lat:49.95,lon:-2.15},
  {id:'ship',icon:'🚢',name:'PORTSMOUTH',sub:'CONVENTIONAL FERRY',lat:49.95,lon:-1.70}
 ];
-var DEST=[['LONDON GATWICK',51.15,-0.18],['ST MALO',48.65,-2.01],['POOLE',50.71,-1.98],['PORTSMOUTH',50.80,-1.09]];
+var DEST=[['LONDON GATWICK',51.15,-0.18],['LONDON HEATHROW',51.47,-0.45],['SOUTHAMPTON',50.95,-1.36],['BRISTOL',51.38,-2.72],['BIRMINGHAM',52.45,-1.74],['MANCHESTER',53.36,-2.27],['GUERNSEY',49.43,-2.60],['ST MALO',48.65,-2.01],['POOLE',50.71,-1.98],['PORTSMOUTH',50.80,-1.09]];
+var API='https://script.google.com/macros/s/AKfycbzqw6EZ01rKNo8FJrP-VHwpNCRe9AWV2FAeVH3AvVzX2wXWpuprFNRQngIgJC0K08FHcg/exec';
+var tides=null;
 var WORD=['LOOKS FINE','MAY BE BUMPY','DISRUPTION RISK'];
-var data=null, sel=0;
+var data=null, sel=0, open={};
 function $(i){return document.getElementById(i);}
 function get(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
 function list(a){return Array.isArray(a)?a:[a];}
@@ -1370,23 +1386,106 @@ function icon(c){return c===0?'☀️':c<=2?'⛅':c===3?'☁️':c<=48?'🌫️'
 function label(d,i){return i===0?'TODAY':new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'}).toUpperCase()+' '+(+d.slice(8));}
 function draw(){
  var dates=data.dates;
+ document.querySelectorAll('#routes details').forEach(function(d){open[d.getAttribute('data-r')]=d.open;});
+ dayInfo();
  $('days').innerHTML=dates.map(function(d,i){
   var ls=ROUTES.map(function(_,r){return daySummary(r,d).l;});
-  return '<button class="tv-day'+(i===sel?' sel':'')+'" data-i="'+i+'"><b>'+label(d,i)+'</b>'+ls.map(function(l,r){return '<span class="tv-chip '+cls(l)+'" title="'+ROUTES[r].name+'">'+['AIR','STM','POO','PTM'][r]+'</span>';}).join('')+'</button>';
+  return '<button class="tv-day'+(i===sel?' sel':'')+'" data-i="'+i+'"><b>'+label(d,i)+'</b>'+ls.map(function(l,r){return '<span class="tv-chip '+cls(l)+'" title="'+ROUTES[r].name+'">'+ROUTES[r].name+'</span>';}).join('')+'</button>';
  }).join('');
  $('routes').innerHTML=ROUTES.map(function(rt,r){
   var s=daySummary(r,dates[sel]), why;
   if(s.l<0) why='Not enough forecast data to rate this day.';
   else if(s.l===0) why='Nothing significant. Peak-hour check: '+peak(s);
   else why='Worst around '+('0'+s.worst.h).slice(-2)+':00: '+s.worst.why+'.';
-  return '<div class="tv-card"><div class="corner tl"></div><div class="corner br"></div><h4>'+rt.icon+' '+rt.name+'</h4><div class="tv-sub">'+rt.sub+'</div><span class="tv-pill '+cls(s.l)+'">'+(s.l<0?'NO DATA':WORD[s.l])+'</span><div class="tv-why">'+why+'</div><div class="tv-strip">'+s.hours.map(function(h){return '<i class="'+cls(h.l)+'" title="'+h.h+':00 '+(h.why||'no data')+'"></i>';}).join('')+'</div><div class="tv-axis"><span>06:00</span><span>14:00</span><span>22:00</span></div></div>';
+  return '<div class="tv-card"><div class="corner tl"></div><div class="corner br"></div><h4>'+rt.icon+' '+rt.name+'</h4><div class="tv-sub">'+rt.sub+'</div><span class="tv-pill '+cls(s.l)+'">'+(s.l<0?'NO DATA':WORD[s.l])+'</span><div class="tv-why">'+why+'</div><div class="tv-strip">'+s.hours.map(function(h){return '<i class="'+cls(h.l)+'" title="'+h.h+':00 '+(h.why||'no data')+'"></i>';}).join('')+'</div><div class="tv-axis"><span>06:00</span><span>14:00</span><span>22:00</span></div>'+extras(r,dates[sel],s)+'</div>';
  }).join('');
  $('dest').innerHTML=DEST.map(function(p,k){
   var dd=data.dest&&data.dest[k]&&data.dest[k].daily, i=dd?dd.time.indexOf(dates[sel]):-1;
   if(i<0||!num(dd.temperature_2m_max[i])) return '<div><b>'+p[0]+'</b><br><span class="rx">NO DATA</span></div>';
-  return '<div><b>'+p[0]+'</b><span class="ic">'+icon(dd.weather_code[i])+'</span>'+Math.round(dd.temperature_2m_max[i])+'° / '+Math.round(dd.temperature_2m_min[i])+'°<br>Rain '+(num(dd.precipitation_probability_max[i])?dd.precipitation_probability_max[i]+'%':'--')+'</div>';
+  return '<div><b>'+p[0]+'</b><span class="ic">'+icon(dd.weather_code[i])+'</span>'+Math.round(dd.temperature_2m_max[i])+'° / '+Math.round(dd.temperature_2m_min[i])+'°<br>Rain '+(num(dd.precipitation_probability_max[i])?dd.precipitation_probability_max[i]+'%':'--')+'<br>Gusts '+(dd.wind_gusts_10m_max&&num(dd.wind_gusts_10m_max[i])?Math.round(dd.wind_gusts_10m_max[i])+' mph':'--')+'</div>';
  }).join('');
 }
+var PTS=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+function compass(d){return num(d)?PTS[Math.round(d/22.5)%16]:'--';}
+function hh(h){return ('0'+h).slice(-2)+':00';}
+function mph(k){return Math.round(k*1.15078);}
+function vals(o,key,date){
+ if(!o||!o[key]) return [];
+ return o.time.map(function(t,i){var h=+t.slice(11,13);return t.slice(0,10)===date&&h>=6&&h<=22?o[key][i]:null;}).filter(num);
+}
+function at(o,key,t){if(!o||!o[key])return null;var i=o.time.indexOf(t);return i<0?null:o[key][i];}
+function stat(k,v){return '<div>'+k+'<b>'+v+'</b></div>';}
+function top(a,fn){return a.length?fn(Math.max.apply(null,a)):'--';}
+function best(hours){
+ var bs=0,bn=0,cs=0,n=0;
+ hours.forEach(function(h){ if(h.l===0){ if(!n)cs=h.h; n++; if(n>bn){bn=n;bs=cs;} } else n=0; });
+ if(!bn) return 'No clear spell in this day’s forecast.';
+ if(bn===hours.length) return 'Calm enough all day by our limits.';
+ return 'Best window: '+hh(bs)+' to '+hh(bs+bn-1)+'.';
+}
+function extras(r,date,s){
+ var w=data.wx[r].hourly, m=data.sea[r]&&data.sea[r].hourly, air=ROUTES[r].id==='air';
+ var g=vals(w,'wind_gusts_10m',date), rain=vals(w,'precipitation',date), t=vals(w,'temperature_2m',date);
+ var noon=date+'T12:00';
+ var out='<div class="tv-stats">'+
+  stat('MAX WIND',top(vals(w,'wind_speed_10m',date),function(v){return mph(v)+' mph';}))+
+  stat('MAX GUST',top(g,function(v){return mph(v)+' mph';}))+
+  stat('WIND AT NOON','from '+compass(at(w,'wind_direction_10m',noon)))+
+  stat('RAIN 06–22',rain.length?rain.reduce(function(a,b){return a+b;},0).toFixed(1)+' mm':'--');
+ if(air){
+  var v=vals(w,'visibility',date);
+  out+=stat('LOWEST VISIBILITY',v.length?(Math.min.apply(null,v)/1000).toFixed(1)+' km':'--')+
+   stat('TEMPERATURE',t.length?Math.round(Math.min.apply(null,t))+'° to '+Math.round(Math.max.apply(null,t))+'°C':'--');
+ } else {
+  var sst=at(m,'sea_surface_temperature',noon);
+  out+=stat('MAX WAVES',top(vals(m,'wave_height',date),function(v){return v.toFixed(1)+' m';}))+
+   stat('MAX SWELL',top(vals(m,'swell_wave_height',date),function(v){return v.toFixed(1)+' m';}))+
+   stat('WAVE PERIOD AT NOON',num(at(m,'wave_period',noon))?at(m,'wave_period',noon).toFixed(0)+' sec':'--')+
+   stat('SEA TEMPERATURE',num(sst)?sst.toFixed(1)+'°C':'--');
+ }
+ out+='</div><div class="tv-best">'+best(s.hours)+'</div>';
+ var rows=s.hours.filter(function(h){return h.h%2===0;}).map(function(h){
+  var tm=date+'T'+hh(h.h), c=at(w,'weather_code',tm), gg=at(w,'wind_gusts_10m',tm), x=air?at(w,'visibility',tm):at(m,'wave_height',tm);
+  return '<tr><td>'+hh(h.h)+'</td><td>'+(num(c)?icon(c):'--')+'</td><td>'+compass(at(w,'wind_direction_10m',tm))+'</td><td>'+(num(gg)?mph(gg):'--')+'</td><td>'+(num(x)?(air?(x/1000).toFixed(0)+' km':x.toFixed(1)+' m'):'--')+'</td><td class="'+cls(h.l)+'">■</td></tr>';
+ }).join('');
+ return out+'<details data-r="'+r+'"'+(open[r]?' open':'')+'><summary>HOUR BY HOUR</summary><table><tr><th>TIME</th><th>SKY</th><th>FROM</th><th>GUST MPH</th><th>'+(air?'VIS':'WAVES')+'</th><th></th></tr>'+rows+'</table></details>';
+}
+function dayInfo(){
+ var date=data.dates[sel], d=data.wx[0].daily, i=d?d.time.indexOf(date):-1;
+ var sun=i>=0?'Sunrise '+d.sunrise[i].slice(11,16)+' · Sunset '+d.sunset[i].slice(11,16):'Sun times unavailable';
+ var day=new Date(date+'T12:00:00Z'), dayNum=day.getUTCDate(), mon=day.toLocaleDateString('en-GB',{month:'long',timeZone:'UTC'});
+ var list=(tides||[]).filter(function(e){var p=String(e.dateText).trim().split(/\s+/);return +parseInt(p[1],10)===dayNum&&p[2]===mon;});
+ $('dayinfo').innerHTML='<h4>ST HELIER · '+label(date,sel)+'</h4>'+sun+'<br>'+(list.length?'Tides: '+list.map(function(e){return (e.type==='high'?'High ':'Low ')+e.time+' ('+Number(e.heightM).toFixed(1)+' m)';}).map(esc).join(' · '):'Tide times unavailable for this day.');
+}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function call(a){return get(API+'?action='+a);}
+function loadWarnings(){
+ var link=' <a class="r1" href="https://www.gov.je/weather/" target="_blank" rel="noopener">gov.je</a>';
+ call('warnings').then(function(j){
+  if(j.ok===false||!j.severity||j.severity==='unknown') throw new Error('unknown');
+  var body;
+  if(Array.isArray(j.warnings)&&j.warnings.length) body=j.warnings.map(function(w){return '<span class="'+(w.colour==='red'?'r2':'r1')+'"><b>'+esc(String(w.colour).toUpperCase())+' '+esc(w.type)+' warning</b></span><br>'+esc(w.message||'');}).join('<br>');
+  else if(j.severity==='none') body='<span class="r0">No Jersey Met warnings in force.</span>';
+  else body='<span class="r1">'+esc(j.text||'A warning is in force.')+'</span>';
+  $('warn').innerHTML='<h4>JERSEY MET WARNINGS</h4>'+body;
+ }).catch(function(){$('warn').innerHTML='<h4>JERSEY MET WARNINGS</h4><span class="r1">Couldn’t load warnings just now. Please check</span>'+link+'.';});
+}
+function loadLive(){
+ var head='<h4>RIGHT NOW AT JERSEY AIRPORT</h4>';
+ Promise.all([call('metar_history&hours=3'),call('metar').catch(function(){return {};})]).then(function(res){
+  var obs=(res[0].obs||[]).filter(function(o){return o.obsTime&&num(o.windSpeedKt);}).sort(function(a,b){return b.obsTime-a.obsTime;});
+  var o=obs[0];
+  if(!o||Date.now()/1000-o.obsTime>5400) throw new Error('stale');
+  var m=res[1], sky='';
+  if(m.status==='ok'&&Date.now()/1000-m.obsTime<=5400){
+   var c={FEW:'mostly clear',SCT:'scattered cloud',BKN:'broken cloud',OVC:'overcast',VV:'sky hidden (fog)'}[m.cloudCover];
+   if(c) sky='<br>Sky: '+c;
+   if(m.wxString) sky+=' · Weather code: '+esc(m.wxString);
+  }
+  $('live').innerHTML=head+'Wind '+mph(o.windSpeedKt)+' mph'+(num(o.windGustKt)?', gusting '+mph(o.windGustKt)+' mph':'')+sky+'<br><span class="rx">Observed '+new Date(o.obsTime*1000).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'})+'</span>';
+ }).catch(function(){$('live').innerHTML=head+'<span class="rx">No recent observation available.</span>';});
+}
+function loadTides(){call('tides').then(function(j){if(j.status==='ok'){tides=j.events;if(data)dayInfo();}}).catch(function(){});}
 function peak(s){
  var mid=s.hours.filter(function(h){return h.h===12;})[0]||s.hours[0];
  return 'at '+mid.h+':00, '+mid.why+'.';
@@ -1396,9 +1495,9 @@ function load(){
  var pts=ROUTES.map(function(r){return [r.lat,r.lon];});
  var common='&timezone=Europe%2FLondon&forecast_days=5';
  Promise.all([
-  get('https://api.open-meteo.com/v1/forecast?'+ll(pts)+'&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code,visibility&wind_speed_unit=kn'+common),
-  get('https://marine-api.open-meteo.com/v1/marine?'+ll(pts.slice(1))+'&hourly=wave_height'+common).catch(function(){return [];}),
-  get('https://api.open-meteo.com/v1/forecast?'+ll(DEST.map(function(p){return [p[1],p[2]];}))+'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'+common).catch(function(){return [];})
+  get('https://api.open-meteo.com/v1/forecast?'+ll(pts)+'&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,weather_code,visibility,precipitation,temperature_2m&daily=sunrise,sunset&wind_speed_unit=kn'+common),
+  get('https://marine-api.open-meteo.com/v1/marine?'+ll(pts.slice(1))+'&hourly=wave_height,wave_period,swell_wave_height,sea_surface_temperature'+common).catch(function(){return [];}),
+  get('https://api.open-meteo.com/v1/forecast?'+ll(DEST.map(function(p){return [p[1],p[2]];}))+'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_gusts_10m_max&wind_speed_unit=mph'+common).catch(function(){return [];})
  ]).then(function(res){
   var wx=list(res[0]), dates=[];
   wx[0].hourly.time.forEach(function(t){var d=t.slice(0,10);if(dates.indexOf(d)<0)dates.push(d);});
@@ -1415,6 +1514,9 @@ function load(){
 function tick(){$('clock').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/London'});}
 tick();setInterval(tick,1000);
 load();setInterval(load,15*60*1000);
+loadWarnings();setInterval(loadWarnings,5*60*1000);
+loadLive();setInterval(loadLive,10*60*1000);
+loadTides();setInterval(loadTides,3*3600*1000);
 })();
 </script>
 </body>
