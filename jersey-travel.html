@@ -248,7 +248,7 @@ transition:all .2s ease;
 nav.tabs a:hover{ color:var(--text); border-color:var(--cyan); }
 nav.tabs a.active{ color:var(--bg); background:var(--cyan); border-color:var(--cyan); font-weight:700; }
 /* HERO */
-.hero{
+.tvm-hero{
 display:flex; flex-direction:column; align-items:center; gap:22px;
 padding:30px 10px 46px; border-bottom:1px solid var(--line); margin-bottom:36px;
 }
@@ -399,12 +399,12 @@ transition:border-color .3s ease, box-shadow .3s ease, color .3s ease;
 .face-chip.on .ic{ filter:none; opacity:1; }
 .face-chip.held{ color:#05080d; background:var(--cyan); }
 @media (min-width:860px){
-.hero{ align-items:stretch !important; }
+.tvm-hero{ align-items:stretch !important; }
 .hero-left{ justify-content:space-between; flex:0 0 340px; }
 .hero-stack{ grid-template-rows:1fr 1fr auto; }
 }
 @media (min-width:860px){
-.hero{ flex-direction:row; align-items:center; justify-content:center; gap:44px; }
+.tvm-hero{ flex-direction:row; align-items:center; justify-content:center; gap:44px; }
 .hero-stack{ display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:680px; }
 .rainfall-block{ grid-column:1 / -1; }
 }
@@ -1289,6 +1289,26 @@ html[data-theme="light"] .now-head .now-temp{ text-shadow:none; }
 @media(max-width:700px){.tv-grid{grid-template-columns:1fr;}.tv-days{grid-template-columns:repeat(3,1fr);}.tv-dest{grid-template-columns:repeat(2,1fr);}}
 </style>
 <style>.tv-card .tv-pill{font-size:15px;padding:8px 12px;margin-top:12px;}.tv-card h4{font-size:16px;}.tv-card .tv-why{font-size:13px;margin-bottom:8px;}.tv-day .tv-chip{font-size:10.5px;}</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+.tvx{position:relative;border:1px solid rgba(76,211,255,.45);border-radius:14px;overflow:hidden;margin-bottom:26px;box-shadow:0 0 40px rgba(76,211,255,.18);background:#05080d;}
+#tvmap{height:560px;background:#05080d;}
+@media(max-width:700px){#tvmap{height:470px;}}
+#tvwind{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:450;}
+.tvm-hud-time{position:absolute;z-index:600;left:12px;top:10px;font-family:'Orbitron',sans-serif;font-weight:900;font-size:30px;color:var(--text);text-shadow:0 0 14px #4cd3ff;pointer-events:none;}
+.tvm-hud-time small{display:block;font-size:10px;letter-spacing:3px;color:var(--cyan);text-shadow:none;}
+.tvm-hud-bar{display:flex;align-items:center;gap:12px;padding:10px 12px;border-top:1px solid var(--line);}
+.tvm-hud-bar button{font-family:'Orbitron',sans-serif;font-weight:800;font-size:12px;letter-spacing:2px;background:var(--cyan);color:#05080d;border:0;border-radius:8px;padding:12px 14px;cursor:pointer;min-width:92px;}
+.tvm-hud-bar input{flex:1;accent-color:#4cd3ff;height:28px;}
+.tvm-hud-note{font-size:9.5px;color:var(--dim);padding:0 12px 10px;letter-spacing:.5px;}
+.tvm-port{font-family:'Orbitron',sans-serif;font-size:10px;font-weight:800;letter-spacing:1px;white-space:nowrap;color:#e9f6f5;text-shadow:0 0 6px #000,0 0 4px #000;}
+.tvm-port i{display:block;width:9px;height:9px;border-radius:50%;background:#4cd3ff;box-shadow:0 0 12px 3px #4cd3ff;margin-bottom:3px;}
+.tvm-craft{font-size:24px;line-height:26px;text-align:center;filter:drop-shadow(0 0 6px currentColor);}
+.tvm-craft span{display:inline-block;}
+.tvm-route-tag{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:800;background:rgba(5,8,13,.9);border:1px solid currentColor;border-radius:5px;padding:3px 6px;white-space:nowrap;display:inline-block;transform:translate(-50%,-50%);}
+</style>
+<style>#tvmap .leaflet-tile-pane{filter:sepia(1) hue-rotate(148deg) saturate(2.2) brightness(1.15) contrast(1.1);}#tvmap .leaflet-control-attribution{background:rgba(5,8,13,.7);color:var(--dim);font-size:9px;}#tvmap .leaflet-control-attribution a{color:var(--dim);}</style>
 </head>
 <body>
 <div class="scanline"></div>
@@ -1311,6 +1331,12 @@ html[data-theme="light"] .now-head .now-temp{ text-shadow:none; }
 <div class="tv-box" id="warn">Checking Jersey Met warnings…</div>
 <div class="sec-head"><h3>PICK A DAY</h3><div class="bar"></div><div class="tag" id="status">LOADING</div></div>
 <div class="tv-days" id="days"></div>
+<div class="tvx" id="tvhero">
+<div id="tvmap"></div><canvas id="tvwind"></canvas>
+<div class="tvm-hud-time"><small id="hudDay">LOADING</small><span id="hudHour">--:--</span></div>
+<div class="tvm-hud-bar"><button id="play">▶ PLAY</button><input id="hour" type="range" min="6" max="22" step="1" value="12" aria-label="Hour of the day"></div>
+<div class="tvm-hud-note">Weather picture only. The planes and boats are illustrations, not live tracking or timetables.</div>
+</div>
 <div class="sec-head"><h3>HOW DOES IT LOOK?</h3><div class="bar"></div></div>
 <div class="tv-grid" id="routes"></div>
 <details class="tv-box tv-more"><summary>MORE INFO: AIRPORT NOW, TIDES, WEATHER AWAY</summary>
@@ -1396,6 +1422,7 @@ function draw(){
  var dates=data.dates;
  document.querySelectorAll('#routes details').forEach(function(d){open[d.getAttribute('data-r')]=d.open;});
  dayInfo();
+ hero();
  $('days').innerHTML=dates.map(function(d,i){
   var ls=ROUTES.map(function(_,r){return daySummary(r,d).l;});
   var max=Math.max.apply(null,ls), l=max>0?max:(ls.indexOf(-1)>=0?-1:0);
@@ -1495,6 +1522,88 @@ function loadLive(){
  }).catch(function(){$('live').innerHTML=head+'<span class="rx">No recent observation available.</span>';});
 }
 function loadTides(){call('tides').then(function(j){if(j.status==='ok'){tides=j.events;if(data)dayInfo();}}).catch(function(){});}
+var COL=['#2de1a0','#ffb020','#ff4b5c'], map=null, lines=[], tags=[], crafts=[], wind=[null,null,null,null], hour=null, timer=null;
+var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var PATHS=[
+ [[49.208,-2.195],[49.75,-2.0],[50.3,-1.45],[50.8,-0.85],[51.15,-0.18]],
+ [[49.18,-2.115],[49.02,-2.2],[48.8,-2.1],[48.65,-2.02]],
+ [[49.18,-2.115],[49.17,-2.35],[49.75,-2.45],[50.25,-2.2],[50.71,-1.98]],
+ [[49.18,-2.115],[49.17,-2.35],[49.75,-2.45],[50.1,-1.8],[50.5,-1.05],[50.8,-1.09]]
+];
+function along(p,f){
+ var len=[],tot=0,i;
+ for(i=1;i<p.length;i++){var d=Math.hypot(p[i][0]-p[i-1][0],(p[i][1]-p[i-1][1])*0.65);len.push(d);tot+=d;}
+ var t=f*tot;
+ for(i=0;i<len.length;i++){ if(t<=len[i]||i===len.length-1){var k=len[i]?Math.min(1,t/len[i]):0,a=p[i],b=p[i+1];
+   return {ll:[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k],ang:Math.atan2(-(b[0]-a[0]),(b[1]-a[1])*0.65)*180/Math.PI};} t-=len[i]; }
+}
+function initMap(){
+ if(!window.L){$('tvhero').style.display='none';return;}
+ map=L.map('tvmap',{zoomControl:false,dragging:false,scrollWheelZoom:false,touchZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,zoomSnap:0.1});
+ map.fitBounds([[48.6,-2.6],[51.2,0.0]],{padding:[18,30]});
+ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Esri',maxZoom:12}).addTo(map);
+ PATHS.forEach(function(p,r){
+  var glow=L.polyline(p,{color:'#4cd3ff',weight:12,opacity:0.18,interactive:false}).addTo(map);
+  var line=L.polyline(p,{color:'#4cd3ff',weight:3,dashArray:r?'10 8':'2 9',className:'rt'+r}).addTo(map);
+  lines.push([glow,line]);
+  crafts.push(L.marker(p[0],{interactive:false,zIndexOffset:500,icon:L.divIcon({className:'',iconSize:[26,26],html:'<div class="tvm-craft"><span>'+(r?'⛴︎':'✈︎')+'</span></div>'})}).addTo(map));
+  var at=along(p,[0.62,0.6,0.55,0.62][r]).ll;
+  tags.push(L.marker(at,{interactive:false,zIndexOffset:900,icon:L.divIcon({className:'',iconSize:[0,0],html:''})}).addTo(map));
+ });
+ [['JERSEY',49.2,-2.12],['ST MALO',48.65,-2.02],['POOLE',50.71,-1.98],['PORTSMOUTH',50.8,-1.09],['LONDON GATWICK',51.15,-0.18]].forEach(function(p,i){
+  L.marker([p[1],p[2]],{interactive:false,icon:L.divIcon({className:'tvm-port',iconSize:[10,10],iconAnchor:[i===4?70:4,4],html:'<i style="'+(i===4?'margin-left:66px':'')+'"></i>'+p[0]})}).addTo(map);
+ });
+ requestAnimationFrame(animate);
+}
+function hero(){
+ if(!map) return;
+ var date=data.dates[sel];
+ if(hour===null){var now=+new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit'}).slice(0,2);hour=Math.min(22,Math.max(6,now<6?12:now));}
+ $('hour').value=hour; $('hudHour').textContent=hh(hour); $('hudDay').textContent=label(date,sel);
+ ROUTES.forEach(function(rt,r){
+  var h=daySummary(r,date).hours.filter(function(x){return x.h===hour;})[0], l=h?h.l:-1, c=l<0?'#6f8d99':COL[l];
+  lines[r][0].setStyle({color:c}); lines[r][1].setStyle({color:c});
+  var el=crafts[r].getElement(); if(el) el.firstChild.style.color=c;
+  var w=data.wx[r].hourly, t=date+'T'+hh(hour), g=at(w,'wind_gusts_10m',t), m=data.sea[r]&&data.sea[r].hourly, wv=at(m,'wave_height',t);
+  var txt=r?(num(wv)?'WAVES '+wv.toFixed(1)+' M':'NO DATA'):(num(g)?'GUSTS '+mph(g)+' MPH':'NO DATA');
+  tags[r].setIcon(L.divIcon({className:'',iconSize:[0,0],html:'<div class="tvm-route-tag" style="color:'+c+'">'+txt+'</div>'}));
+  wind[r]={s:at(w,'wind_speed_10m',t),d:at(w,'wind_direction_10m',t),lat:rt.lat,lon:rt.lon};
+ });
+}
+var bits=[], last=0;
+function animate(ts){
+ requestAnimationFrame(animate);
+ var dt=Math.min(50,ts-last); if(dt<30) return; last=ts;
+ if(!still) crafts.forEach(function(c,r){
+  var f=(ts/[9000,11000,16000,19000][r])%1, a=along(PATHS[r],f); c.setLatLng(a.ll);
+  var el=c.getElement(); if(el){var sp=el.firstChild.firstChild, ang=r?0:a.ang; sp.style.transform='rotate('+ang+'deg)';}
+ });
+ var cv=$('tvwind'), box=$('tvmap'); if(!box.clientWidth) return;
+ if(cv.width!==box.clientWidth||cv.height!==box.clientHeight){cv.width=box.clientWidth;cv.height=box.clientHeight;cv.style.height=box.clientHeight+'px';}
+ var x=cv.getContext('2d'), W=cv.width, H=cv.height;
+ var pts=wind.filter(function(p){return p&&num(p.s)&&num(p.d);}).map(function(p){
+  var q=map.latLngToContainerPoint([p.lat,p.lon]), a=(p.d+180)*Math.PI/180; return {x:q.x,y:q.y,u:p.s*Math.sin(a),v:-p.s*Math.cos(a)};});
+ x.globalCompositeOperation='destination-in'; x.fillStyle='rgba(0,0,0,0.82)'; x.fillRect(0,0,W,H); x.globalCompositeOperation='source-over';
+ if(!pts.length||still) return;
+ while(bits.length<170) bits.push({x:Math.random()*W,y:Math.random()*H,a:Math.random()*90});
+ x.lineWidth=1.4;
+ bits.forEach(function(b){
+  var u=0,v=0,t=0; pts.forEach(function(p){var k=1/(Math.pow(p.x-b.x,2)+Math.pow(p.y-b.y,2)+400);u+=p.u*k;v+=p.v*k;t+=k;}); u/=t;v/=t;
+  var sp=Math.hypot(u,v), nx=b.x+u*dt/220, ny=b.y+v*dt/220;
+  x.strokeStyle=sp<17?'rgba(76,211,255,.7)':sp<28?'rgba(233,246,245,.85)':sp<38?'rgba(255,176,32,.9)':'rgba(255,75,92,.95)';
+  x.beginPath();x.moveTo(b.x,b.y);x.lineTo(nx,ny);x.stroke();
+  b.x=nx;b.y=ny;b.a--; if(b.a<0||nx<0||ny<0||nx>W||ny>H){b.x=Math.random()*W;b.y=Math.random()*H;b.a=40+Math.random()*60;}
+ });
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='▶ PLAY';}
+$('play').addEventListener('click',function(){
+ if(timer){stop();return;}
+ if(!data) return;
+ this.textContent='❚❚ PAUSE';
+ timer=setInterval(function(){hour=hour>=22?6:hour+1;hero();},800);
+});
+$('hour').addEventListener('input',function(){stop();hour=+this.value;if(data)hero();});
+window.addEventListener('resize',function(){if(map){map.invalidateSize();map.fitBounds([[48.6,-2.6],[51.2,0.0]],{padding:[18,30]});}});
 function peak(s){
  var mid=s.hours.filter(function(h){return h.h===12;})[0]||s.hours[0];
  return 'at '+mid.h+':00, '+mid.why+'.';
@@ -1520,6 +1629,7 @@ function load(){
   if(!data) $('routes').innerHTML='<div class="tv-card">Could not load the forecast. Try refreshing in a few minutes.</div>';
  });
 }
+initMap();
 function tick(){$('clock').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/London'});}
 tick();setInterval(tick,1000);
 load();setInterval(load,15*60*1000);
