@@ -1267,6 +1267,12 @@ html[data-theme="light"] .now-head .now-temp{ text-shadow:none; }
 .tv-card table{width:100%;border-collapse:collapse;font-size:10.5px;margin-top:8px;}
 .tv-card th{color:var(--dim);font-weight:400;text-align:left;padding:4px 2px;}
 .tv-card td{padding:5px 2px;border-top:1px solid var(--line);}
+.tv-pill{font-size:15px;padding:8px 12px;margin-top:12px;}
+.tv-card h4{font-size:16px;}
+.tv-why{font-size:13px;}
+.tv-grid{align-items:start;}
+.tv-more summary{cursor:pointer;color:var(--cyan);font-weight:700;letter-spacing:1px;}
+.tv-more .tv-box,.tv-more .tv-dest{margin-top:12px;}
 .tv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:26px;}
 .tv-card{position:relative;background:var(--bg-panel);border:1px solid var(--line);border-radius:12px;padding:18px;}
 .tv-card h4{font-family:'Orbitron',sans-serif;font-size:13px;letter-spacing:2px;}
@@ -1282,6 +1288,7 @@ html[data-theme="light"] .now-head .now-temp{ text-shadow:none; }
 .tv-foot{font-size:11px;color:var(--dim);line-height:1.8;} .tv-foot a{color:var(--cyan);}
 @media(max-width:700px){.tv-grid{grid-template-columns:1fr;}.tv-days{grid-template-columns:repeat(3,1fr);}.tv-dest{grid-template-columns:repeat(2,1fr);}}
 </style>
+<style>.tv-card .tv-pill{font-size:15px;padding:8px 12px;margin-top:12px;}.tv-card h4{font-size:16px;}.tv-card .tv-why{font-size:13px;margin-bottom:8px;}.tv-day .tv-chip{font-size:10.5px;}</style>
 </head>
 <body>
 <div class="scanline"></div>
@@ -1300,18 +1307,19 @@ html[data-theme="light"] .now-head .now-temp{ text-shadow:none; }
 <a href="jersey-spout-watch.html">SPOUT WATCH</a>
 <a href="jersey-travel.html" class="active">TRAVEL</a>
 </nav>
-<div class="tv-banner"><b class="r1">TEST PAGE.</b> This shows how rough the <b>weather</b> looks for travel. It does not know about timetables, cancellations or delays, so always check with the airline or ferry company.</div>
+<div class="tv-banner">A <b>weather guide only</b>. Always check with the airline or ferry company before you travel.</div>
 <div class="tv-box" id="warn">Checking Jersey Met warnings…</div>
-<div class="tv-box" id="live"><h4>RIGHT NOW AT JERSEY AIRPORT</h4>Loading…</div>
 <div class="sec-head"><h3>PICK A DAY</h3><div class="bar"></div><div class="tag" id="status">LOADING</div></div>
 <div class="tv-days" id="days"></div>
-<div class="tv-box" id="dayinfo"></div>
-<div class="sec-head"><h3>ROUTE OUTLOOK · 06:00–22:00</h3><div class="bar"></div></div>
+<div class="sec-head"><h3>HOW DOES IT LOOK?</h3><div class="bar"></div></div>
 <div class="tv-grid" id="routes"></div>
-<div class="sec-head"><h3>AT THE OTHER END</h3><div class="bar"></div></div>
+<details class="tv-box tv-more"><summary>MORE INFO: AIRPORT NOW, TIDES, WEATHER AWAY</summary>
+<div class="tv-box" id="live"><h4>RIGHT NOW AT JERSEY AIRPORT</h4>Loading…</div>
+<div class="tv-box" id="dayinfo"></div>
+<h4 class="tv-sec">AT THE OTHER END</h4>
 <div class="tv-dest" id="dest"></div>
+</details>
 <div class="tv-foot">
-<p><span class="r0">■</span> LOOKS FINE &nbsp; <span class="r1">■</span> MAY BE BUMPY / SOME DISRUPTION &nbsp; <span class="r2">■</span> DISRUPTION RISK &nbsp; <span class="rx">■</span> NO DATA</p>
 <p>Ratings are our own rough rules of thumb, not airline or ferry operating limits. Fog is hard for forecast models to get right. Wave height is taken from one point part-way along each route.</p>
 <p>Check before you travel: <a href="https://www.jerseyairport.com/" target="_blank" rel="noopener">Jersey Airport</a> · <a href="https://www.dfds.com/en/passenger-ferries/ferry-crossings/ferries-from-jersey" target="_blank" rel="noopener">DFDS Ferries</a> · Data: Open-Meteo</p>
 </div>
@@ -1390,14 +1398,15 @@ function draw(){
  dayInfo();
  $('days').innerHTML=dates.map(function(d,i){
   var ls=ROUTES.map(function(_,r){return daySummary(r,d).l;});
-  return '<button class="tv-day'+(i===sel?' sel':'')+'" data-i="'+i+'"><b>'+label(d,i)+'</b>'+ls.map(function(l,r){return '<span class="tv-chip '+cls(l)+'" title="'+ROUTES[r].name+'">'+ROUTES[r].name+'</span>';}).join('')+'</button>';
+  var max=Math.max.apply(null,ls), l=max>0?max:(ls.indexOf(-1)>=0?-1:0);
+  return '<button class="tv-day'+(i===sel?' sel':'')+'" data-i="'+i+'"><b>'+label(d,i)+'</b><span class="tv-chip '+cls(l)+'">'+(l<0?'NOT SURE':['FINE','BUMPY','PROBLEMS'][l])+'</span></button>';
  }).join('');
  $('routes').innerHTML=ROUTES.map(function(rt,r){
   var s=daySummary(r,dates[sel]), why;
-  if(s.l<0) why='Not enough forecast data to rate this day.';
-  else if(s.l===0) why='Nothing significant. Peak-hour check: '+peak(s);
-  else why='Worst around '+('0'+s.worst.h).slice(-2)+':00: '+s.worst.why+'.';
-  return '<div class="tv-card"><div class="corner tl"></div><div class="corner br"></div><h4>'+rt.icon+' '+rt.name+'</h4><div class="tv-sub">'+rt.sub+'</div><span class="tv-pill '+cls(s.l)+'">'+(s.l<0?'NO DATA':WORD[s.l])+'</span><div class="tv-why">'+why+'</div><div class="tv-strip">'+s.hours.map(function(h){return '<i class="'+cls(h.l)+'" title="'+h.h+':00 '+(h.why||'no data')+'"></i>';}).join('')+'</div><div class="tv-axis"><span>06:00</span><span>14:00</span><span>22:00</span></div>'+extras(r,dates[sel],s)+'</div>';
+  if(s.l<0) why='Not enough forecast to say yet.';
+  else if(s.l===0) why='No weather problems expected.';
+  else why=s.worst.why.charAt(0).toUpperCase()+s.worst.why.slice(1)+', around '+hh(s.worst.h)+'.';
+  return '<div class="tv-card"><h4>'+rt.icon+' '+rt.name+'</h4><span class="tv-pill '+cls(s.l)+'">'+(s.l<0?'NO DATA':WORD[s.l])+'</span><div class="tv-why">'+why+'</div><details data-r="'+r+'"'+(open[r]?' open':'')+'><summary>MORE DETAIL</summary><div class="tv-sub">'+rt.sub+' · 06:00 TO 22:00</div><div class="tv-strip">'+s.hours.map(function(h){return '<i class="'+cls(h.l)+'" title="'+h.h+':00 '+(h.why||'no data')+'"></i>';}).join('')+'</div><div class="tv-axis"><span>06:00</span><span>14:00</span><span>22:00</span></div>'+extras(r,dates[sel],s)+'</details></div>';
  }).join('');
  $('dest').innerHTML=DEST.map(function(p,k){
   var dd=data.dest&&data.dest[k]&&data.dest[k].daily, i=dd?dd.time.indexOf(dates[sel]):-1;
@@ -1448,7 +1457,7 @@ function extras(r,date,s){
   var tm=date+'T'+hh(h.h), c=at(w,'weather_code',tm), gg=at(w,'wind_gusts_10m',tm), x=air?at(w,'visibility',tm):at(m,'wave_height',tm);
   return '<tr><td>'+hh(h.h)+'</td><td>'+(num(c)?icon(c):'--')+'</td><td>'+compass(at(w,'wind_direction_10m',tm))+'</td><td>'+(num(gg)?mph(gg):'--')+'</td><td>'+(num(x)?(air?(x/1000).toFixed(0)+' km':x.toFixed(1)+' m'):'--')+'</td><td class="'+cls(h.l)+'">■</td></tr>';
  }).join('');
- return out+'<details data-r="'+r+'"'+(open[r]?' open':'')+'><summary>HOUR BY HOUR</summary><table><tr><th>TIME</th><th>SKY</th><th>FROM</th><th>GUST MPH</th><th>'+(air?'VIS':'WAVES')+'</th><th></th></tr>'+rows+'</table></details>';
+ return out+'<table><tr><th>TIME</th><th>SKY</th><th>FROM</th><th>GUST MPH</th><th>'+(air?'VIS':'WAVES')+'</th><th></th></tr>'+rows+'</table>';
 }
 function dayInfo(){
  var date=data.dates[sel], d=data.wx[0].daily, i=d?d.time.indexOf(date):-1;
