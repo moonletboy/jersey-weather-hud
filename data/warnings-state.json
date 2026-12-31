@@ -1,6 +1,6 @@
 {
  "severity": "red",
- "hash": "09b20ff6a817",
+ "hash": "4996135d4197",
  "warnings": {
   "channel islands shipping area wind": {
    "key": "channel islands shipping area wind",
@@ -23,7 +23,7 @@
    "area": "Jersey",
    "hazard": "thunderstorm",
    "sea": false,
-   "issued": "12:22 a.m. Thursday 31 December",
+   "issued": "12:48 p.m. Thursday 31 December",
    "message": "",
    "missing": 0,
    "lower": 0
@@ -31,11 +31,11 @@
  },
  "source": "gov.je data feed",
  "fallback": 0,
- "lastFetch": "2026-12-31T08:45:00.0252318Z",
+ "lastFetch": "2026-12-31T12:51:14.3299866Z",
  "snippet": "Red - Channel Islands Shipping Area Wind Warning Issued at 08:43 UTC Thursday 31 December SW severe gale F9 with gust to 65kt expected later. Yellow - Thunderst",
- "checkedAt": "2026-12-31T08:45:00.0252318Z",
- "lastAlertAt": "2026-12-31T08:49:52Z",
- "lastAlertKind": "upgraded",
- "lastChangeAt": "2026-12-31T08:49:52Z",
- "lastChange": "orange -> red Channel Islands Shipping Area Wind"
+ "checkedAt": "2026-12-31T12:51:14.3299866Z",
+ "lastAlertAt": "2026-12-31T12:54:55Z",
+ "lastAlertKind": "reissued",
+ "lastChangeAt": "2026-12-31T12:54:55Z",
+ "lastChange": "yellow Thunderstorm re-issued 12:48 p.m. Thursday 31 December (was 12:22 a.m. Thursday 31 December)"
 }
