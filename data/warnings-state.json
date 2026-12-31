@@ -1,17 +1,17 @@
 {
- "severity": "orange",
- "hash": "8fc185b95566",
+ "severity": "red",
+ "hash": "09b20ff6a817",
  "warnings": {
   "channel islands shipping area wind": {
    "key": "channel islands shipping area wind",
-   "colour": "orange",
-   "level": 2,
+   "colour": "red",
+   "level": 3,
    "name": "Channel Islands Shipping Area Wind",
    "area": "Channel Islands Shipping Area",
    "hazard": "wind",
    "sea": true,
-   "issued": "02:39 UTC Thursday 31 December",
-   "message": "W to NW wind F7 with gusts to 45kt continuing.",
+   "issued": "08:43 UTC Thursday 31 December",
+   "message": "SW severe gale F9 with gust to 65kt expected later.",
    "missing": 0,
    "lower": 0
   },
@@ -31,11 +31,11 @@
  },
  "source": "gov.je data feed",
  "fallback": 0,
- "lastFetch": "2026-12-31T02:41:07.9492145Z",
- "snippet": "Orange - Channel Islands Shipping Area Wind Warning Issued at 02:39 UTC Thursday 31 December W to NW wind F7 with gusts to 45kt continuing. Yellow - Thunderstor",
- "checkedAt": "2026-12-31T02:41:07.9492145Z",
- "lastAlertAt": "2026-12-31T02:44:54Z",
- "lastAlertKind": "reissued",
- "lastChangeAt": "2026-12-31T02:44:54Z",
- "lastChange": "orange Channel Islands Shipping Area Wind re-issued 02:39 UTC Thursday 31 December (was 20:40 UTC Wednesday 30 December)"
+ "lastFetch": "2026-12-31T08:45:00.0252318Z",
+ "snippet": "Red - Channel Islands Shipping Area Wind Warning Issued at 08:43 UTC Thursday 31 December SW severe gale F9 with gust to 65kt expected later. Yellow - Thunderst",
+ "checkedAt": "2026-12-31T08:45:00.0252318Z",
+ "lastAlertAt": "2026-12-31T08:49:52Z",
+ "lastAlertKind": "upgraded",
+ "lastChangeAt": "2026-12-31T08:49:52Z",
+ "lastChange": "orange -> red Channel Islands Shipping Area Wind"
 }
