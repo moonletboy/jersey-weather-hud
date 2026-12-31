@@ -1,6 +1,6 @@
 {
  "severity": "orange",
- "hash": "3b7a15681f75",
+ "hash": "5689989b1e16",
  "warnings": {
   "channel islands shipping area wind": {
    "key": "channel islands shipping area wind",
@@ -14,15 +14,28 @@
    "message": "W wind F7 with gusts to 45kt veering NW with gusts to 50kt later.",
    "missing": 0,
    "lower": 0
+  },
+  "thunderstorm": {
+   "key": "thunderstorm",
+   "colour": "yellow",
+   "level": 1,
+   "name": "Thunderstorm",
+   "area": "Jersey",
+   "hazard": "thunderstorm",
+   "sea": false,
+   "issued": "12:22 a.m. Thursday 31 December",
+   "message": "",
+   "missing": 0,
+   "lower": 0
   }
  },
  "source": "gov.je data feed",
  "fallback": 0,
- "lastFetch": "2026-12-30T20:40:53.166497Z",
- "snippet": "Orange - Channel Islands Shipping Area Wind Warning Issued at 20:40 UTC Wednesday 30 December W wind F7 with gusts to 45kt veering NW with gusts to 50kt later.",
- "checkedAt": "2026-12-30T20:40:53.166497Z",
- "lastAlertAt": "2026-12-30T20:44:59Z",
- "lastAlertKind": "reissued",
- "lastChangeAt": "2026-12-30T20:44:59Z",
- "lastChange": "orange Channel Islands Shipping Area Wind re-issued 20:40 UTC Wednesday 30 December (was 14:44 UTC Wednesday 30 December)"
+ "lastFetch": "2026-12-31T00:30:00.037129Z",
+ "snippet": "Orange - Channel Islands Shipping Area Wind Warning Issued at 20:40 UTC Wednesday 30 December W wind F7 with gusts to 45kt veering NW with gusts to 50kt later. ",
+ "checkedAt": "2026-12-31T00:30:00.037129Z",
+ "lastAlertAt": "2026-12-31T00:34:58Z",
+ "lastAlertKind": "new",
+ "lastChangeAt": "2026-12-31T00:34:58Z",
+ "lastChange": "yellow Thunderstorm"
 }
