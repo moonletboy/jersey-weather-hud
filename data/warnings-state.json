@@ -1,28 +1,28 @@
 {
- "severity": "red",
+ "severity": "orange",
  "hash": "2c659b6273a8",
  "warnings": {
   "channel islands shipping area wind": {
    "key": "channel islands shipping area wind",
-   "colour": "red",
-   "level": 3,
+   "colour": "orange",
+   "level": 2,
    "name": "Channel Islands Shipping Area Wind",
    "area": "Channel Islands Shipping Area",
    "hazard": "wind",
    "sea": true,
-   "issued": "08:46 UTC Friday 01 January",
-   "message": "W severe gale F9 with gusts to 60kt veering NW storm F10 with gusts to 70kt imminent.",
+   "issued": "14:46 UTC Friday 01 January",
+   "message": "Storm now moderated but warning of NW gale F8 with gusts to 55kt continuing.",
    "missing": 0,
-   "lower": 1
+   "lower": 0
   }
  },
  "source": "gov.je data feed",
  "fallback": 0,
- "lastFetch": "2027-01-01T14:47:43.934174Z",
+ "lastFetch": "2027-01-01T15:00:00.0425501Z",
  "snippet": "Orange - Channel Islands Shipping Area Wind Warning Issued at 14:46 UTC Friday 01 January Storm now moderated but warning of NW gale F8 with gusts to 55kt conti",
- "checkedAt": "2027-01-01T14:47:43.934174Z",
+ "checkedAt": "2027-01-01T15:00:00.0425501Z",
  "lastAlertAt": "2027-01-01T09:04:56Z",
  "lastAlertKind": "reissued",
- "lastChangeAt": "2027-01-01T09:04:56Z",
- "lastChange": "red Channel Islands Shipping Area Wind re-issued 08:46 UTC Friday 01 January (was 02:39 UTC Friday 01 January)"
+ "lastChangeAt": "2027-01-01T15:04:41Z",
+ "lastChange": "red -> orange Channel Islands Shipping Area Wind"
 }
