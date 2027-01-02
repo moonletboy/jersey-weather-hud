@@ -1,6 +1,6 @@
 {
  "severity": "yellow",
- "hash": "9ac51d7b029f",
+ "hash": "f3ed9edd201e",
  "warnings": {
   "channel islands shipping area wind": {
    "key": "channel islands shipping area wind",
@@ -14,15 +14,28 @@
    "message": "NW wind F6 with gusts to 35kt continuing.",
    "missing": 0,
    "lower": 0
+  },
+  "ice": {
+   "key": "ice",
+   "colour": "yellow",
+   "level": 1,
+   "name": "Ice",
+   "area": "Jersey",
+   "hazard": "ice",
+   "sea": false,
+   "issued": "10:25 a.m. Saturday 02 January",
+   "message": "",
+   "missing": 0,
+   "lower": 0
   }
  },
  "source": "gov.je data feed",
  "fallback": 0,
- "lastFetch": "2027-01-02T02:48:03.6057741Z",
- "snippet": "Yellow - Channel Islands Shipping Area Wind Warning Issued at 02:46 UTC Saturday 02 January NW wind F6 with gusts to 35kt continuing.",
- "checkedAt": "2027-01-02T02:48:03.6057741Z",
- "lastAlertAt": "2027-01-02T02:49:55Z",
- "lastAlertKind": "reissued",
- "lastChangeAt": "2027-01-02T02:49:55Z",
- "lastChange": "yellow Channel Islands Shipping Area Wind re-issued 02:46 UTC Saturday 02 January (was 19:06 UTC Friday 01 January)"
+ "lastFetch": "2027-01-02T10:29:01.9790217Z",
+ "snippet": "Yellow - Channel Islands Shipping Area Wind Warning Issued at 02:46 UTC Saturday 02 January NW wind F6 with gusts to 35kt continuing. Yellow - Ice Warning Issue",
+ "checkedAt": "2027-01-02T10:29:01.9790217Z",
+ "lastAlertAt": "2027-01-02T10:29:51Z",
+ "lastAlertKind": "new",
+ "lastChangeAt": "2027-01-02T10:29:51Z",
+ "lastChange": "yellow Ice"
 }
